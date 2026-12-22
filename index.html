@@ -532,7 +532,7 @@ main{padding-block:26px 70px}
 </main>
 <div id="certStage" aria-hidden="true" style="position:absolute;left:-12000px;top:0"></div>
 
-<script type="module" src="fb.js?v=1797922708"></script>
+<script type="module" src="fb.js?v=1797922743"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -839,7 +839,7 @@ $('applyForm').addEventListener('submit',async e=>{e.preventDefault();const m=$(
   b.disabled=true;b.textContent='신청 중…';
   try{await FB.apply(d);
     m.innerHTML=`<div class="msg ok">✓ ${esc(d.name)} 님 신청이 접수됐어요. 참가번호는 대회 전에 안내해 드려요.</div><button type="button" class="primary" id="apMore" style="margin-top:10px;background:var(--soft);color:var(--ink)">한 명 더 신청하기</button>`;
-    $('applyForm').querySelectorAll('input').forEach(i=>{if(i.id!=='apSchool'&&i.id!=='apPhone')i.value=''});$('apGrade').value='';apG='';for(const x of $('apGender').children)x.setAttribute('aria-pressed','false');
+    $('applyForm').querySelectorAll('input').forEach(i=>{if(i.id!=='apSchool')i.value=''});$('apGrade').value='';apG='';for(const x of $('apGender').children)x.setAttribute('aria-pressed','false');
     window.scrollTo(0,document.body.scrollHeight)}
   catch(err){m.innerHTML=`<div class="msg no">${err?.code==='invalid_argument'?'신청이 마감됐거나 입력 내용이 올바르지 않아요.':err?.code==='auth'?'접속 준비가 안 됐어요. 관리자에게 알려주세요.':'신청하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.'}<br><small style="font-weight:500;opacity:.7">오류 코드: ${esc(err?.raw||err?.message||err?.code||'unknown')}</small></div>`}
   finally{b.disabled=!S.applyOpen;b.textContent='신청하기'}});
@@ -1159,7 +1159,7 @@ route();
   route();
 })();
 /* 새 버전 확인 */
-const APP_VERSION='1797922708';
+const APP_VERSION='1797922743';
 setInterval(async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const v=(await r.json()).v;if(v&&v!==APP_VERSION&&!$('newVer')){document.body.insertAdjacentHTML('beforeend','<button id="newVer" style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;background:#2f5bff;color:#fff;padding:0 22px;min-height:50px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.2)">새 버전이 있어요 · 눌러서 새로고침</button>');$('newVer').onclick=()=>location.reload()}}catch{}},60000);
 }
 </script>
