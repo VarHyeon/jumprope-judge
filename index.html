@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>줄넘기 대회 심판</title>
+<title>제15회 2027 남구청장배 생활체육 줄넘기대회</title>
 <meta name="theme-color" content="#2f5bff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -86,7 +86,7 @@ main{padding-block:26px 70px}
   <section id="v-landing" hidden>
     <div class="land">
       <svg width="96" height="96" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 21C3 4 29 4 25 21" fill="none" stroke="#2f5bff" stroke-width="2.2" stroke-linecap="round"/><rect x="4.5" y="19" width="5" height="9" rx="2.5" fill="#ff6b4a"/><rect x="22.5" y="19" width="5" height="9" rx="2.5" fill="#ff6b4a"/></svg>
-      <h2 id="landTitle">줄넘기 대회</h2>
+      <h2 id="landTitle">제15회 2027 남구청장배 생활체육 줄넘기대회</h2>
       <p class="sub" id="landSub">참가 신청을 받고 있어요.</p>
       <button class="primary" type="button" id="goApply">참가 신청하기</button>
     </div>
@@ -394,7 +394,7 @@ main{padding-block:26px 70px}
   <section id="v-certs" hidden>
     <div class="pageh"><a href="#" aria-label="뒤로">‹</a><h2>상장 만들기</h2></div>
     <form class="card" id="certForm" style="margin-bottom:16px">
-      <div class="field" style="margin-bottom:12px"><label class="l" for="cTitle">대회명</label><input id="cTitle" placeholder="예: 제1회 행복초 줄넘기 대회" maxlength="60"></div>
+      <div class="field" style="margin-bottom:12px"><label class="l" for="cTitle">대회명</label><input id="cTitle" placeholder="제15회 2027 남구청장배 생활체육 줄넘기대회" maxlength="60"></div>
       <div class="two2">
         <div><label class="l" for="cDate">날짜</label><input id="cDate" placeholder="예: 2026년 12월 27일" maxlength="30"></div>
         <div><label class="l" for="cOrg">주최 (상장 맨 아래 이름)</label><input id="cOrg" placeholder="예: 행복초등학교장" maxlength="40"></div>
@@ -894,7 +894,7 @@ $('tplBtn').addEventListener('click',async()=>{
 function bibList(){const sc=$('bSc').value,tm=$('bTm').value;
   return S.peopleList.filter(p=>(!sc||p.school===sc)&&(!tm||p.team===tm))}
 function bibPageHTML(list,n){
-  const k={1:1.45,2:1,4:.62}[n],title=S.cert.title||'줄넘기 대회';
+  const k={1:1.45,2:1,4:.62}[n],title=S.cert.title||'제15회 2027 남구청장배 생활체육 줄넘기대회';
   return `<div class="bpage n${n}" style="--k:${k}">${list.map(p=>{const dv=divOfGrade(p.grade);return `<div class="bib"><div class="bt ${p.gender===2?'g2':''}">${esc(title)}</div><div class="bn">${esc(p.bib)}</div><div class="bname">${esc(p.name)}</div><div class="baff">${esc([p.school||p.team,dv?.name||GL(p.grade)].filter(Boolean).join(' · '))}</div><i class="pin a"></i><i class="pin b"></i><i class="pin c"></i><i class="pin d"></i></div>`}).join('')}</div>`}
 function renderBibs(){
   fillVals($('bSc'),S.peopleList.map(p=>p.school),'전체 학교');fillVals($('bTm'),S.peopleList.map(p=>p.team),'전체 소속');
@@ -934,7 +934,7 @@ let certDirty=false;
 ['cTitle','cDate','cOrg'].forEach(i=>$(i).addEventListener('input',()=>{certDirty=true;renderCertPreview()}));
 $('certForm').addEventListener('submit',async e=>{e.preventDefault();if(!S.db)return;
   try{await S.db.doc('cert/settings').set({title:$('cTitle').value.trim(),date:$('cDate').value.trim(),org:$('cOrg').value.trim()});certDirty=false;$('certSaved').textContent='✓ 저장됨'}catch{$('certSaved').textContent='저장하지 못했어요.'}});
-const certCfg=()=>({title:$('cTitle').value.trim()||S.cert.title||'',date:$('cDate').value.trim()||S.cert.date||'',org:$('cOrg').value.trim()||S.cert.org||''});
+const certCfg=()=>({title:$('cTitle').value.trim()||S.cert.title||'제15회 2027 남구청장배 생활체육 줄넘기대회',date:$('cDate').value.trim()||S.cert.date||'',org:$('cOrg').value.trim()||S.cert.org||''});
 function awards(){
   const out=[],best={};
   for(const r of S.recs){if(!EV[r.event]?.unit||EV[r.event].team)continue;const k=r.bib+'|'+r.event,sc=x=>(r.event==='long'?({g:3,s:2,b:1}[x.medal]||0)*1e7:0)+Number(x.value);if(!best[k]||sc(r)>sc(best[k]))best[k]=r}
@@ -1038,7 +1038,7 @@ route();
   route();
 })();
 /* 새 버전 확인 */
-const APP_VERSION='1797920535';
+const APP_VERSION='1797920640';
 setInterval(async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const v=(await r.json()).v;if(v&&v!==APP_VERSION&&!$('newVer')){document.body.insertAdjacentHTML('beforeend','<button id="newVer" style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;background:#2f5bff;color:#fff;padding:0 22px;min-height:50px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.2)">새 버전이 있어요 · 눌러서 새로고침</button>');$('newVer').onclick=()=>location.reload()}}catch{}},60000);
 }
 </script>
