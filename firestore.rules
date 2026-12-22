@@ -47,7 +47,8 @@ service cloud.firestore {
     }
     match /applications/{id} {
       allow create: if signedIn() && applyOpen()
-        && request.resource.data.keys().hasOnly(['name','gender','grade','school','team','phone','status','at'])
+        && request.resource.data.keys().hasOnly(['name','gender','grade','school','team','phone','leader','status','at'])
+        && (!('leader' in request.resource.data) || (request.resource.data.leader is string && request.resource.data.leader.size() <= 20))
         && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 20
         && request.resource.data.gender in [1, 2]
         && request.resource.data.grade is int && request.resource.data.grade >= 0 && request.resource.data.grade <= 9
