@@ -135,19 +135,19 @@ main{padding-block:26px 70px}
     <form id="groupForm" novalidate hidden style="max-width:640px">
       <div class="two2" style="margin-bottom:6px">
         <div class="field"><label class="l" for="gpTeam">단체명 <span class="req">*</span></label><input id="gpTeam" maxlength="30" placeholder="예: 행복초 줄넘기부"></div>
-        <div class="field"><label class="l" for="gpSchool">학교명</label><input id="gpSchool" maxlength="30" placeholder="예: 행복초등학교"></div>
         <div class="field"><label class="l" for="gpLeader">담당 선생님 <span class="req">*</span></label><input id="gpLeader" maxlength="20" placeholder="이름"></div>
         <div class="field"><label class="l" for="gpPhone">연락처 <span class="req">*</span></label><input id="gpPhone" inputmode="tel" maxlength="20" placeholder="010-0000-0000"></div>
       </div>
       <div class="l">참가자 명단 <span class="req">*</span> <span class="hint" id="gpCount" style="font-weight:500"></span></div>
       <div id="gpRows"></div>
       <div style="display:flex;gap:8px;margin:10px 0 22px"><button type="button" id="gpAdd1">+ 1명 추가</button><button type="button" id="gpAdd5">+ 5명 추가</button></div>
-      <p class="hint" style="margin:-10px 0 18px">이름을 비워 둔 줄은 신청에서 빠져요. 연락처는 관리자만 볼 수 있어요.</p>
+      <p class="hint" style="margin:-10px 0 18px">학교명은 줄을 추가할 때 바로 위 줄 값이 자동으로 채워져요. 이름을 비워 둔 줄은 신청에서 빠져요. 연락처는 관리자만 볼 수 있어요.</p>
       <button class="primary" type="submit" id="gpBtn">신청하기</button>
       <div id="gpMsg" aria-live="polite"></div>
     </form>
     <style>
-    .gprow{display:grid;grid-template-columns:minmax(0,1fr) 74px 88px 40px;gap:6px;margin-bottom:6px}
+    .gprow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) 74px 82px 36px;gap:6px;margin-bottom:6px}
+    @media(max-width:600px){.gprow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px;padding:8px;background:var(--soft);border-radius:14px;margin-bottom:8px}.gprow .x{grid-row:1/3;grid-column:3}.gprow input,.gprow select{background:var(--bg)}}
     .gprow input,.gprow select{min-height:46px;padding:0 10px}
     .gprow .x{min-height:46px;padding:0;background:transparent;color:var(--mute);font-size:20px}
     .gprow .need{outline:2px solid var(--bad);outline-offset:1px}
@@ -523,7 +523,7 @@ main{padding-block:26px 70px}
 </main>
 <div id="certStage" aria-hidden="true" style="position:absolute;left:-12000px;top:0"></div>
 
-<script type="module" src="fb.js?v=1797921759"></script>
+<script type="module" src="fb.js?v=1797921856"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -835,8 +835,8 @@ $('applyForm').addEventListener('submit',async e=>{e.preventDefault();const m=$(
 $('apMsg').addEventListener('click',e=>{if(e.target.id==='apMore'){$('apMsg').innerHTML='';window.scrollTo(0,0);$('apName').focus()}});
 /* 단체 신청 */
 const GOPTS='<option value="0">유치</option><option value="1">초1</option><option value="2">초2</option><option value="3">초3</option><option value="4">초4</option><option value="5">초5</option><option value="6">초6</option><option value="7">중등</option><option value="8">고등</option><option value="9">성인</option>';
-function gpRow(){const d=document.createElement('div');d.className='gprow';d.innerHTML=`<input placeholder="이름" maxlength="20" aria-label="이름"><select aria-label="성별"><option value="">성별</option><option value="1">남</option><option value="2">여</option></select><select aria-label="학년"><option value="">학년</option>${GOPTS}</select><button type="button" class="x" aria-label="줄 삭제">×</button>`;return d}
-function gpAdd(n){for(let i=0;i<n;i++)$('gpRows').appendChild(gpRow());gpCnt()}
+function gpRow(){const d=document.createElement('div');d.className='gprow';d.innerHTML=`<input placeholder="이름" maxlength="20" aria-label="이름"><input placeholder="학교명" maxlength="30" aria-label="학교명" class="sch"><select aria-label="성별"><option value="">성별</option><option value="1">남</option><option value="2">여</option></select><select aria-label="학년"><option value="">학년</option>${GOPTS}</select><button type="button" class="x" aria-label="줄 삭제">×</button>`;return d}
+function gpAdd(n){const last=$('gpRows').lastElementChild?.querySelector('.sch')?.value||'';for(let i=0;i<n;i++){const r=gpRow();r.querySelector('.sch').value=last;$('gpRows').appendChild(r)}gpCnt()}
 function gpCnt(){const n=[...$('gpRows').children].filter(r=>r.querySelector('input').value.trim()).length;$('gpCount').textContent=n?`${n}명`:'';$('gpBtn').textContent=n?`${n}명 신청하기`:'신청하기'}
 gpAdd(5);
 $('gpAdd1').addEventListener('click',()=>{gpAdd(1);$('gpRows').lastElementChild.querySelector('input').focus()});
@@ -847,15 +847,15 @@ $('gpRows').addEventListener('click',e=>{const x=e.target.closest('.x');if(!x)re
 $('apMode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;for(const x of $('apMode').children)x.setAttribute('aria-pressed',x===b);$('groupForm').hidden=b.dataset.m!=='group';$('applyForm').hidden=b.dataset.m==='group'});
 ['gpTeam','gpLeader','gpPhone'].forEach(i=>$(i).addEventListener('input',()=>$(i).classList.remove('need')));
 $('groupForm').addEventListener('submit',async e=>{e.preventDefault();const m=$('gpMsg'),b=$('gpBtn');
-  const team=$('gpTeam').value.trim(),school=$('gpSchool').value.trim(),leader=$('gpLeader').value.trim(),phone=$('gpPhone').value.trim();
+  const team=$('gpTeam').value.trim(),leader=$('gpLeader').value.trim(),phone=$('gpPhone').value.trim();
   const miss=[!team&&['gpTeam','단체명'],!leader&&['gpLeader','담당 선생님'],!phone&&['gpPhone','연락처']].filter(Boolean);miss.forEach(([i])=>$(i).classList.add('need'));
-  const rows=[...$('gpRows').children].map(r=>{const [n,g,gr]=r.querySelectorAll('input,select');return {r,n,g,gr,name:n.value.trim()}}).filter(x=>x.name);
+  const rows=[...$('gpRows').children].map(r=>{const [n,sc,g,gr]=r.querySelectorAll('input,select');return {r,n,g,gr,name:n.value.trim(),school:sc.value.trim()}}).filter(x=>x.name);
   let bad=0;rows.forEach(x=>{if(!x.g.value){x.g.classList.add('need');bad++}if(x.gr.value===''){x.gr.classList.add('need');bad++}});
   if(miss.length||!rows.length||bad){m.innerHTML=`<div class="msg no">${[miss.map(x=>x[1]).join(', ')&&miss.map(x=>x[1]).join(', ')+'을(를) 입력해 주세요.',!rows.length&&'참가자를 1명 이상 입력해 주세요.',bad&&'빨간 칸의 성별·학년을 골라 주세요.'].filter(Boolean).join(' ')}</div>`;return}
   if(!window.FB){m.innerHTML='<div class="msg no">아직 연결 중이에요. 잠시 후 다시 눌러 주세요.</div>';return}
   b.disabled=true;let ok=0,err=null;
   for(const x of rows){b.textContent=`신청 중… ${ok+1}/${rows.length}`;
-    try{await FB.apply({name:x.name,gender:Number(x.g.value),grade:Number(x.gr.value),school,team,phone,leader});ok++;x.r.remove()}catch(er){err=er;break}}
+    try{await FB.apply({name:x.name,gender:Number(x.g.value),grade:Number(x.gr.value),school:x.school,team,phone,leader});ok++;x.r.remove()}catch(er){err=er;break}}
   b.disabled=!S.applyOpen;gpCnt();if(!$('gpRows').children.length)gpAdd(5);
   m.innerHTML=err?`<div class="msg no">${ok}명 접수, 나머지는 신청하지 못했어요. 남은 줄을 확인하고 다시 눌러 주세요.<br><small style="font-weight:500;opacity:.7">오류 코드: ${esc(err?.raw||err?.message||err?.code||'')}</small></div>`:`<div class="msg ok">✓ ${esc(team)} ${ok}명 신청이 접수됐어요. 참가번호는 대회 전에 안내해 드려요.</div>`;
 });
@@ -1144,7 +1144,7 @@ route();
   route();
 })();
 /* 새 버전 확인 */
-const APP_VERSION='1797921759';
+const APP_VERSION='1797921856';
 setInterval(async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const v=(await r.json()).v;if(v&&v!==APP_VERSION&&!$('newVer')){document.body.insertAdjacentHTML('beforeend','<button id="newVer" style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;background:#2f5bff;color:#fff;padding:0 22px;min-height:50px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.2)">새 버전이 있어요 · 눌러서 새로고침</button>');$('newVer').onclick=()=>location.reload()}}catch{}},60000);
 }
 </script>
