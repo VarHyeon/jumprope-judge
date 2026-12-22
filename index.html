@@ -396,8 +396,20 @@ main{padding-block:26px 70px}
     <div class="pageh"><a href="#" aria-label="뒤로">‹</a><h2>참가자 명단</h2></div>
     <div class="card" style="margin-bottom:14px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px"><h3 style="font-size:18px">참가 신청 <span class="hint" id="apCount"></span></h3><button type="button" id="apToggle" style="min-height:40px"></button></div>
-      <div class="scroll"><table id="apTable"></table></div>
-      <div class="bar" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px"><button type="button" id="apAddAll" class="primary" style="width:auto;padding:0 20px;min-height:48px;font-size:16px">새 신청 모두 명단에 추가</button><label class="hint"><input type="checkbox" id="apShowAll" style="width:auto;min-height:0"> 추가된 신청도 보기</label><span class="hint" id="apAddMsg"></span></div>
+      <style>
+      .apsec{margin:14px 0 6px;font-weight:800;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+      .apgrp{background:var(--bg);border-radius:16px;padding:14px;margin-bottom:10px}
+      .apgrp .hd{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap}
+      .apgrp .hd b{font-size:17px}
+      .apgrp .bt{display:flex;gap:6px;flex-wrap:wrap}
+      .apgrp .bt button,.apsec button,.aprow button{min-height:38px;font-size:14px;padding:0 12px}
+      .apok{background:var(--acc)!important;color:#fff}
+      .tag2{font-size:11px;font-weight:800;border-radius:6px;padding:2px 6px;vertical-align:2px}
+      .tag2.g{background:#ede9fe;color:#6d28d9}.tag2.i{background:var(--accbg);color:var(--acc)}
+      .apgrp details{margin-top:8px}.apgrp summary{cursor:pointer;color:var(--mute);font-size:14px}
+      </style>
+      <div id="apList"></div>
+      <div class="bar" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px"><label class="hint"><input type="checkbox" id="apShowAll" style="width:auto;min-height:0"> 명단에 넣은 신청도 보기</label><span class="hint" id="apAddMsg"></span></div>
     </div>
     <div class="card">
       <p style="margin:0 0 6px">엑셀 첫 줄에 <b>이름 · 성별 · 학년 · 학교명 · 단체명</b> 열을 넣어 주세요.</p>
@@ -533,7 +545,7 @@ main{padding-block:26px 70px}
 </main>
 <div id="certStage" aria-hidden="true" style="position:absolute;left:-12000px;top:0"></div>
 
-<script type="module" src="fb.js?v=1797924636"></script>
+<script type="module" src="fb.js?v=1797924782"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -889,25 +901,41 @@ $('groupForm').addEventListener('submit',async e=>{e.preventDefault();const m=$(
 /* 관리자: 신청 목록 */
 function nextBibs(rows){const used={};S.peopleList.forEach(p=>{const g=String(p.bib).slice(0,2);used[g]=Math.max(used[g]||0,Number(String(p.bib).slice(2))||0)});
   return rows.map(r=>{const g=`${r.gender}${r.grade}`,n=(used[g]||0)+1;if(n>99)return null;used[g]=n;return g+String(n).padStart(2,'0')})}
+const gKey=a=>[a.team,a.leader,a.phone].join('|');
+function apRowsTable(l,actions){return `<div class="scroll"><table class="stack"><thead><tr><th>이름</th><th>성별</th><th>학년</th><th>학교명</th>${actions==='ind'?'<th>연락처</th><th>신청</th><th></th>':actions==='done'?'<th>단체</th><th>연락처</th><th>참가번호</th>':''}</tr></thead><tbody>${l.map(a=>`<tr><td><b>${esc(a.name)}</b></td><td>${a.gender==1?'남':'여'}</td><td>${GL(a.grade)}</td><td>${esc(a.school)}</td>${actions==='ind'?`<td>${esc(a.phone)}</td><td class="mini">${esc(fmtTime(a.at))}</td><td class="aprow" style="white-space:nowrap"><button type="button" class="apok" data-okone="${esc(a.id)}">승인</button> <button type="button" class="del" data-ap="${esc(a.id)}">삭제</button></td>`:actions==='done'?`<td>${esc(a.team)}</td><td>${esc(a.phone)}</td><td><b>${esc(a.bib||'')}</b></td>`:''}</tr>`).join('')}</tbody></table></div>`}
 function renderApps(){
-  const all=$('apShowAll').checked,pend=S.apps.filter(a=>a.status!=='added'),l=all?S.apps:pend;
-  $('apCount').textContent=`새 신청 ${pend.length}건 · 전체 ${S.apps.length}건`;
+  const pend=S.apps.filter(a=>a.status!=='added'),done=S.apps.filter(a=>a.status==='added');
+  const grp={},ind=[];pend.forEach(a=>{if(a.leader){(grp[gKey(a)]=grp[gKey(a)]||[]).push(a)}else ind.push(a)});
+  const gl=Object.values(grp).sort((x,y)=>Math.min(...x.map(a=>a.at))-Math.min(...y.map(a=>a.at)));
+  $('apCount').textContent=`새 신청 ${pend.length}명 (단체 ${gl.length}곳 · 개인 ${ind.length}명)`;
   $('apToggle').textContent=S.applyOpen?'신청 받는 중 · 눌러서 마감':'신청 마감됨 · 눌러서 다시 열기';
   $('apToggle').style.background=S.applyOpen?'var(--accbg)':'';
-  $('apAddAll').disabled=!pend.length;
-  $('apTable').innerHTML=l.length?`<thead><tr><th>이름</th><th>성별</th><th>학년</th><th>학교명</th><th>단체명</th><th>담당</th><th>연락처</th><th>신청</th><th></th></tr></thead><tbody>${l.map(a=>`<tr><td><b>${esc(a.name)}</b></td><td>${a.gender==1?'남':'여'}</td><td>${GL(a.grade)}</td><td>${esc(a.school)}</td><td>${esc(a.team)}</td><td>${esc(a.leader||'')}</td><td>${esc(a.phone)}</td><td class="mini">${esc(fmtTime(a.at))}</td><td>${a.status==='added'?`<span class="mini">추가됨 ${esc(a.bib||'')}</span>`:`<button type="button" class="del" data-ap="${esc(a.id)}">삭제</button>`}</td></tr>`).join('')}</tbody>`:`<tbody><tr><td class="hint">${S.apps.length?'새 신청이 없어요.':'아직 신청이 없어요.'}</td></tr></tbody>`;
+  let h='';
+  h+=`<div class="apsec"><span><span class="tag2 g">단체</span> 단체 신청 ${gl.length}곳</span></div>`;
+  h+=gl.length?gl.map(g=>{const a=g[0],k=esc(gKey(a));return `<div class="apgrp"><div class="hd"><div><b>${esc(a.team)}</b> <span class="mini">${g.length}명</span><div class="mini">담당 ${esc(a.leader)} · ${esc(a.phone)} · ${esc(fmtTime(Math.min(...g.map(x=>x.at))))}</div></div><div class="bt"><button type="button" class="apok" data-okg="${k}">${g.length}명 승인</button><button type="button" class="del" data-delg="${k}">삭제</button></div></div><details><summary>명단 보기</summary>${apRowsTable(g,'')}</details></div>`}).join(''):'<p class="hint" style="margin:4px 0 10px">새 단체 신청이 없어요.</p>';
+  h+=`<div class="apsec"><span><span class="tag2 i">개인</span> 개인 신청 ${ind.length}명</span>${ind.length>1?`<button type="button" class="apok" data-okind="1">개인 ${ind.length}명 모두 승인</button>`:''}</div>`;
+  h+=ind.length?`<div class="apgrp">${apRowsTable(ind,'ind')}</div>`:'<p class="hint" style="margin:4px 0 10px">새 개인 신청이 없어요.</p>';
+  if($('apShowAll').checked)h+=`<div class="apsec"><span>명단에 넣은 신청 ${done.length}명</span></div>`+(done.length?`<div class="apgrp">${apRowsTable(done,'done')}</div>`:'<p class="hint">아직 없어요.</p>');
+  $('apList').innerHTML=h;
 }
+async function approve(list,btn){const m=$('apAddMsg');list=[...list].sort((x,y)=>x.at-y.at);if(!list.length||!S.db)return;
+  if(btn)btn.disabled=true;const bibs=nextBibs(list);let ok=0,skip=0;
+  for(let i=0;i<list.length;i++){const a=list[i],bib=bibs[i];if(!bib){skip++;continue}
+    try{await S.db.doc('people/'+bib).set({bib,name:a.name,gender:a.gender,grade:a.grade,school:a.school||'',team:a.team||'',at:Date.now()});await S.db.doc('applications/'+a.id).update({status:'added',bib});ok++}catch{skip++}
+    m.textContent=`승인 중… ${i+1}/${list.length}`}
+  m.textContent=`✓ ${ok}명을 명단에 넣었어요.`+(skip?` ${skip}명은 넣지 못했어요.`:'');}
+$('apList').addEventListener('click',async e=>{
+  const t=e.target.closest('button');if(!t)return;
+  const pend=S.apps.filter(a=>a.status!=='added');
+  if(t.dataset.okg!=null)return approve(pend.filter(a=>a.leader&&gKey(a)===t.dataset.okg),t);
+  if(t.dataset.okind)return approve(pend.filter(a=>!a.leader),t);
+  if(t.dataset.okone)return approve(pend.filter(a=>a.id===t.dataset.okone),t);
+  const arm=()=>{if(!t.dataset.armed){t.dataset.armed=1;const o=t.textContent;t.textContent='정말 삭제?';setTimeout(()=>{if(t.isConnected){delete t.dataset.armed;t.textContent=o}},3000);return true}return false};
+  if(t.dataset.delg!=null){if(arm())return;for(const a of pend.filter(a=>a.leader&&gKey(a)===t.dataset.delg))await S.db.doc('applications/'+a.id).delete().catch(()=>{});return}
+  if(t.dataset.ap){if(arm())return;try{await S.db.doc('applications/'+t.dataset.ap).delete()}catch{banner('삭제하지 못했어요.')}}
+});
 $('apShowAll').addEventListener('change',renderApps);
 $('apToggle').addEventListener('click',async()=>{try{await S.db.doc('state/apply').set({open:!S.applyOpen,at:Date.now()})}catch{banner('바꾸지 못했어요.')}});
-$('apTable').addEventListener('click',async e=>{const b=e.target.closest('[data-ap]');if(!b)return;
-  if(!b.dataset.armed){b.dataset.armed=1;b.textContent='정말 삭제?';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='삭제'}},3000);return}
-  try{await S.db.doc('applications/'+b.dataset.ap).delete()}catch{banner('삭제하지 못했어요.')}});
-$('apAddAll').addEventListener('click',async()=>{const b=$('apAddAll'),m=$('apAddMsg');const pend=S.apps.filter(a=>a.status!=='added').sort((x,y)=>x.at-y.at);if(!pend.length)return;
-  b.disabled=true;const bibs=nextBibs(pend);let ok=0,skip=0;
-  for(let i=0;i<pend.length;i++){const a=pend[i],bib=bibs[i];if(!bib){skip++;continue}
-    try{await S.db.doc('people/'+bib).set({bib,name:a.name,gender:a.gender,grade:a.grade,school:a.school||'',team:a.team||'',at:Date.now()});await S.db.doc('applications/'+a.id).update({status:'added',bib});ok++}catch{skip++}
-    m.textContent=`추가 중… ${i+1}/${pend.length}`}
-  m.textContent=`✓ ${ok}명을 명단에 추가했어요.`+(skip?` ${skip}명은 추가하지 못했어요.`:'');b.disabled=false});
 
 /* ---------- 참가자 명단 ---------- */
 S.people={};S.peopleList=[];S.cert={};
@@ -1171,7 +1199,7 @@ route();
   route();
 })();
 /* 새 버전 확인 */
-const APP_VERSION='1797924636';
+const APP_VERSION='1797924782';
 setInterval(async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const v=(await r.json()).v;if(v&&v!==APP_VERSION&&!$('newVer')){document.body.insertAdjacentHTML('beforeend','<button id="newVer" style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;background:#2f5bff;color:#fff;padding:0 22px;min-height:50px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.2)">새 버전이 있어요 · 눌러서 새로고침</button>');$('newVer').onclick=()=>location.reload()}}catch{}},60000);
 }
 </script>
