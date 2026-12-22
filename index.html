@@ -532,7 +532,7 @@ main{padding-block:26px 70px}
 </main>
 <div id="certStage" aria-hidden="true" style="position:absolute;left:-12000px;top:0"></div>
 
-<script type="module" src="fb.js?v=1797922850"></script>
+<script type="module" src="fb.js?v=1797922882"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -838,12 +838,12 @@ $('applyForm').addEventListener('submit',async e=>{e.preventDefault();const m=$(
   if(!window.FB){m.innerHTML='<div class="msg no">아직 연결 중이에요. 잠시 후 다시 눌러 주세요.</div>';return}
   b.disabled=true;b.textContent='신청 중…';
   try{await FB.apply(d);
-    m.innerHTML=`<div class="msg ok">✓ ${esc(d.name)} 님 신청이 접수됐어요. 참가번호는 대회 전에 안내해 드려요.</div><button type="button" class="primary" id="apMore" style="margin-top:10px;background:var(--soft);color:var(--ink)">한 명 더 신청하기</button>`;
-    $('applyForm').querySelectorAll('input').forEach(i=>{if(i.id!=='apSchool')i.value=''});$('apGrade').value='';apG='';for(const x of $('apGender').children)x.setAttribute('aria-pressed','false');
-    window.scrollTo(0,document.body.scrollHeight)}
+    $('applyForm').querySelectorAll('input').forEach(i=>{if(i.id!=='apSchool')i.value=''});$('apGrade').value='';apG='';for(const x of $('apGender').children)x.setAttribute('aria-pressed','false');m.innerHTML='';
+    toast(`✓ ${d.name} 님 신청이 접수됐어요.`);location.hash=''}
   catch(err){m.innerHTML=`<div class="msg no">${err?.code==='invalid_argument'?'신청이 마감됐거나 입력 내용이 올바르지 않아요.':err?.code==='auth'?'접속 준비가 안 됐어요. 관리자에게 알려주세요.':'신청하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.'}<br><small style="font-weight:500;opacity:.7">오류 코드: ${esc(err?.raw||err?.message||err?.code||'unknown')}</small></div>`}
   finally{b.disabled=!S.applyOpen;b.textContent='신청하기'}});
 $('apMsg').addEventListener('click',e=>{if(e.target.id==='apMore'){$('apMsg').innerHTML='';window.scrollTo(0,0);$('apName').focus()}});
+function toast(msg){$('toastBox')?.remove();document.body.insertAdjacentHTML('beforeend',`<div id="toastBox" role="status" style="position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:60;background:#0f8a55;color:#fff;font-weight:700;padding:14px 20px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100vw - 32px);text-align:center">${esc(msg)}</div>`);setTimeout(()=>$('toastBox')?.remove(),5000)}
 /* 연락처 하이픈 자동 */
 function fmtPhone(v){const d=String(v).replace(/\D/g,'').slice(0,11);
   if(d.startsWith('02')){if(d.length<=2)return d;if(d.length<=5)return d.slice(0,2)+'-'+d.slice(2);if(d.length<=9)return d.slice(0,2)+'-'+d.slice(2,d.length-4)+'-'+d.slice(-4);return d.slice(0,2)+'-'+d.slice(2,6)+'-'+d.slice(6,10)}
@@ -872,6 +872,7 @@ $('groupForm').addEventListener('submit',async e=>{e.preventDefault();const m=$(
   for(const x of rows){b.textContent=`신청 중… ${ok+1}/${rows.length}`;
     try{await FB.apply({name:x.name,gender:Number(x.g.value),grade:Number(x.gr.value),school:x.school,team,phone,leader});ok++;x.r.remove()}catch(er){err=er;break}}
   b.disabled=!S.applyOpen;if(!err)['gpTeam','gpLeader','gpPhone'].forEach(i=>$(i).value='');gpCnt();if(!$('gpRows').children.length)gpAdd(5);
+  if(!err){m.innerHTML='';toast(`✓ ${team} ${ok}명 신청이 접수됐어요.`);location.hash='';return}
   m.innerHTML=err?`<div class="msg no">${ok}명 접수, 나머지는 신청하지 못했어요. 남은 줄을 확인하고 다시 눌러 주세요.<br><small style="font-weight:500;opacity:.7">오류 코드: ${esc(err?.raw||err?.message||err?.code||'')}</small></div>`:`<div class="msg ok">✓ ${esc(team)} ${ok}명 신청이 접수됐어요. 참가번호는 대회 전에 안내해 드려요.</div>`;
 });
 /* 관리자: 신청 목록 */
@@ -1159,7 +1160,7 @@ route();
   route();
 })();
 /* 새 버전 확인 */
-const APP_VERSION='1797922850';
+const APP_VERSION='1797922882';
 setInterval(async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const v=(await r.json()).v;if(v&&v!==APP_VERSION&&!$('newVer')){document.body.insertAdjacentHTML('beforeend','<button id="newVer" style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;background:#2f5bff;color:#fff;padding:0 22px;min-height:50px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.2)">새 버전이 있어요 · 눌러서 새로고침</button>');$('newVer').onclick=()=>location.reload()}}catch{}},60000);
 }
 </script>
