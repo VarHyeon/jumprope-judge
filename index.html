@@ -130,8 +130,18 @@ main{padding-block:26px 70px}
 
   <!-- 참가 신청 -->
   <section id="v-apply" hidden>
-    <div class="pageh"><a href="#" aria-label="뒤로">‹</a><h2>참가 신청</h2></div>
-    <div class="gseg" id="apMode" role="group" aria-label="신청 방식" style="max-width:520px;margin-bottom:22px"><button type="button" data-m="one" aria-pressed="true">개인 신청</button><button type="button" data-m="group" aria-pressed="false">단체 신청 (선생님)</button></div>
+    <div class="pageh"><a href="#" aria-label="뒤로" id="apBack">‹</a><h2 id="apTitle">참가 신청</h2></div>
+    <style>
+    .choose{display:grid;gap:12px;max-width:640px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+    .choose a{display:block;text-decoration:none;color:inherit;background:var(--soft);border-radius:20px;padding:24px 22px;border:2px solid transparent}
+    .choose a:hover{border-color:var(--acc)}
+    .choose b{display:block;font-size:22px;margin-bottom:6px}
+    .choose span{color:var(--mute);font-size:15px}
+    </style>
+    <div class="choose" id="apChoose">
+      <a href="#apply-one"><b>개인 신청</b><span>참가자 한 명씩 직접 신청해요.</span></a>
+      <a href="#apply-group"><b>단체 신청</b><span>선생님·지도자가 여러 명을 한 번에 신청해요.</span></a>
+    </div>
     <form id="groupForm" novalidate hidden style="max-width:640px">
       <div class="two2" style="margin-bottom:6px">
         <div class="field"><label class="l" for="gpTeam">단체명 <span class="req">*</span></label><input id="gpTeam" maxlength="30" placeholder="예: 행복초 줄넘기부"></div>
@@ -523,7 +533,7 @@ main{padding-block:26px 70px}
 </main>
 <div id="certStage" aria-hidden="true" style="position:absolute;left:-12000px;top:0"></div>
 
-<script type="module" src="fb.js?v=1797921856"></script>
+<script type="module" src="fb.js?v=1797922361"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -547,6 +557,7 @@ let pend=false;document.addEventListener('focusout',()=>{if(pend){pend=false;set
 
 function route(){
   let v=location.hash.slice(1)||'home',tour=null;
+  S.apMode=v==='apply-one'?'one':v==='apply-group'?'group':'';if(S.apMode)v='apply';
   if(v==='t-rps'){tour='rps';v='tour'}
   if(v.startsWith('in-')&&EV[v.slice(3)]?.unit){S.selEv=v.slice(3);v='input'}else if(v==='input')v='home';
   const evOf=v==='input'?S.selEv:v==='tour'?tour:null;
@@ -556,7 +567,8 @@ function route(){
   if(!views.includes(v))v='home';
   if(adminViews.includes(v)&&!isAdmin())v='home';
   if(v==='admin'&&!S.owner)v='home';
-  S.view=v;S.tour=tour;document.body.classList.toggle('landing',v==='landing');
+  S.view=v;S.tour=tour;
+  if(v==='apply'){$('apChoose').hidden=!!S.apMode;$('applyForm').hidden=S.apMode!=='one';$('groupForm').hidden=S.apMode!=='group';$('apTitle').textContent=S.apMode==='one'?'개인 신청':S.apMode==='group'?'단체 신청':'참가 신청';$('apBack').setAttribute('href',S.apMode?'#apply':'#')}document.body.classList.toggle('landing',v==='landing');
   views.forEach(x=>$('v-'+x).hidden=x!==v);
   $('who').hidden=!S.name;$('whoName').textContent=S.name;$('whoRole').hidden=!isAdmin();
   $('adminMenu').hidden=!isAdmin();renderLive();$('hello').textContent=S.name?`${S.name} 심판님, 무엇을 할까요?`:'';
@@ -844,7 +856,6 @@ $('gpAdd5').addEventListener('click',()=>gpAdd(5));
 $('gpRows').addEventListener('input',e=>{e.target.classList.remove('need');gpCnt()});
 $('gpRows').addEventListener('change',e=>e.target.classList.remove('need'));
 $('gpRows').addEventListener('click',e=>{const x=e.target.closest('.x');if(!x)return;x.parentElement.remove();if(!$('gpRows').children.length)gpAdd(1);gpCnt()});
-$('apMode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;for(const x of $('apMode').children)x.setAttribute('aria-pressed',x===b);$('groupForm').hidden=b.dataset.m!=='group';$('applyForm').hidden=b.dataset.m==='group'});
 ['gpTeam','gpLeader','gpPhone'].forEach(i=>$(i).addEventListener('input',()=>$(i).classList.remove('need')));
 $('groupForm').addEventListener('submit',async e=>{e.preventDefault();const m=$('gpMsg'),b=$('gpBtn');
   const team=$('gpTeam').value.trim(),leader=$('gpLeader').value.trim(),phone=$('gpPhone').value.trim();
@@ -1144,7 +1155,7 @@ route();
   route();
 })();
 /* 새 버전 확인 */
-const APP_VERSION='1797921856';
+const APP_VERSION='1797922361';
 setInterval(async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const v=(await r.json()).v;if(v&&v!==APP_VERSION&&!$('newVer')){document.body.insertAdjacentHTML('beforeend','<button id="newVer" style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;background:#2f5bff;color:#fff;padding:0 22px;min-height:50px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.2)">새 버전이 있어요 · 눌러서 새로고침</button>');$('newVer').onclick=()=>location.reload()}}catch{}},60000);
 }
 </script>
