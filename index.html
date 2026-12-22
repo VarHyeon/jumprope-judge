@@ -533,7 +533,7 @@ main{padding-block:26px 70px}
 </main>
 <div id="certStage" aria-hidden="true" style="position:absolute;left:-12000px;top:0"></div>
 
-<script type="module" src="fb.js?v=1797923016"></script>
+<script type="module" src="fb.js?v=1797924636"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -848,6 +848,8 @@ $('apMsg').addEventListener('click',e=>{if(e.target.id==='apMore'){$('apMsg').in
 function toast(msg){$('toastBox')?.remove();document.body.insertAdjacentHTML('beforeend',`<div id="toastBox" role="status" style="position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:60;background:#0f8a55;color:#fff;font-weight:700;padding:14px 20px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100vw - 32px);text-align:center">${esc(msg)}</div>`);setTimeout(()=>$('toastBox')?.remove(),5000)}
 function doneModal(title,msg){$('doneBox')?.remove();document.body.insertAdjacentHTML('beforeend',`<div id="doneBox" role="dialog" aria-modal="true" aria-labelledby="doneT" style="position:fixed;inset:0;z-index:70;background:rgba(8,17,41,.55);display:grid;place-items:center;padding:20px"><div style="background:var(--bg);color:var(--ink);border-radius:22px;padding:30px 24px 22px;max-width:380px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3)"><div style="width:56px;height:56px;border-radius:50%;background:#0f8a55;color:#fff;font-size:30px;line-height:56px;margin:0 auto 14px">✓</div><h3 id="doneT" style="font-size:22px;margin-bottom:8px">${esc(title)}</h3><p style="margin:0 0 22px;color:var(--mute)">${esc(msg)}</p><button type="button" class="primary" id="doneOk">확인</button></div></div>`);
   $('doneOk').focus();$('doneOk').onclick=()=>{$('doneBox').remove();location.hash='';window.scrollTo(0,0)}}
+function confirmModal(title,html,okText){return new Promise(res=>{$('cfBox')?.remove();document.body.insertAdjacentHTML('beforeend',`<div id="cfBox" role="dialog" aria-modal="true" aria-labelledby="cfT" style="position:fixed;inset:0;z-index:70;background:rgba(8,17,41,.55);display:grid;place-items:center;padding:20px"><div style="background:var(--bg);color:var(--ink);border-radius:22px;padding:26px 22px 20px;max-width:420px;width:100%;max-height:calc(100vh - 40px);display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.3)"><h3 id="cfT" style="font-size:22px;margin-bottom:10px;text-align:center">${esc(title)}</h3><div style="overflow:auto;margin-bottom:18px">${html}</div><div style="display:grid;grid-template-columns:1fr 1.4fr;gap:8px"><button type="button" id="cfNo">다시 확인</button><button type="button" class="primary" id="cfYes" style="min-height:52px;font-size:17px">${esc(okText)}</button></div></div></div>`);
+  $('cfYes').focus();$('cfYes').onclick=()=>{$('cfBox').remove();res(true)};$('cfNo').onclick=()=>{$('cfBox').remove();res(false)}})}
 /* 연락처 하이픈 자동 */
 function fmtPhone(v){const d=String(v).replace(/\D/g,'').slice(0,11);
   if(d.startsWith('02')){if(d.length<=2)return d;if(d.length<=5)return d.slice(0,2)+'-'+d.slice(2);if(d.length<=9)return d.slice(0,2)+'-'+d.slice(2,d.length-4)+'-'+d.slice(-4);return d.slice(0,2)+'-'+d.slice(2,6)+'-'+d.slice(6,10)}
@@ -874,6 +876,9 @@ $('groupForm').addEventListener('submit',async e=>{e.preventDefault();const m=$(
   if(miss.length||!rows.length||bad){m.innerHTML=`<div class="msg no">${[miss.map(x=>x[1]).join(', ')&&miss.map(x=>x[1]).join(', ')+'을(를) 입력해 주세요.',!rows.length&&'참가자를 1명 이상 입력해 주세요.',bad&&'빨간 칸의 성별·학년을 골라 주세요.'].filter(Boolean).join(' ')}</div>`;return}
   if(!phoneOk(phone)){$('gpPhone').classList.add('need');m.innerHTML='<div class="msg no">연락처 형식이 맞지 않아요. 예: 010-1234-5678</div>';$('gpPhone').focus();return}
   if(!window.FB){m.innerHTML='<div class="msg no">아직 연결 중이에요. 잠시 후 다시 눌러 주세요.</div>';return}
+  const GLs=['유치','초1','초2','초3','초4','초5','초6','중등','고등','성인'];
+  const yes=await confirmModal(`${rows.length}명이 맞나요?`,`<p style="margin:0 0 10px;text-align:center;color:var(--mute)">${esc(team)} · 담당 ${esc(leader)}</p><ol style="margin:0;padding-left:22px;line-height:1.9">${rows.map(x=>`<li><b>${esc(x.name)}</b> <span class="mini">${x.g.value==='1'?'남':'여'} · ${GLs[+x.gr.value]}${x.school?' · '+esc(x.school):''}</span></li>`).join('')}</ol>`,`네, ${rows.length}명 신청하기`);
+  if(!yes)return;
   b.disabled=true;let ok=0,err=null;
   for(const x of rows){b.textContent=`신청 중… ${ok+1}/${rows.length}`;
     try{await FB.apply({name:x.name,gender:Number(x.g.value),grade:Number(x.gr.value),school:x.school,team,phone,leader});ok++;x.r.remove()}catch(er){err=er;break}}
@@ -1166,7 +1171,7 @@ route();
   route();
 })();
 /* 새 버전 확인 */
-const APP_VERSION='1797923016';
+const APP_VERSION='1797924636';
 setInterval(async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const v=(await r.json()).v;if(v&&v!==APP_VERSION&&!$('newVer')){document.body.insertAdjacentHTML('beforeend','<button id="newVer" style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;background:#2f5bff;color:#fff;padding:0 22px;min-height:50px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.2)">새 버전이 있어요 · 눌러서 새로고침</button>');$('newVer').onclick=()=>location.reload()}}catch{}},60000);
 }
 </script>
