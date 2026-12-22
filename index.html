@@ -114,27 +114,7 @@ main{padding-block:26px 70px}
     <p class="slogan" data-k="slogan" data-def="줄넘기로 하나 되는 즐거운 생활체육">줄넘기로 하나 되는 즐거운 생활체육</p>
     <h2 id="landTitle"><span class="yr">2027 남구청장배</span><span class="tt">생활체육<br>줄넘기대회</span></h2>
     <p class="subt" data-k="subtitle" data-def="" hidden></p>
-    <svg class="art" viewBox="0 0 700 280" aria-hidden="true">
-      <defs><linearGradient id="rg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ffb800"/></linearGradient>
-      <radialGradient id="glow" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#5b7bff" stop-opacity=".45"/><stop offset="1" stop-color="#5b7bff" stop-opacity="0"/></radialGradient></defs>
-      <ellipse cx="350" cy="150" rx="260" ry="130" fill="url(#glow)"/>
-      <path d="M262 196 C 200 -60, 500 -60, 438 196" fill="none" stroke="#8aa2ff" stroke-width="2" opacity=".25"/>
-      <path d="M262 196 C 215 -30, 485 -30, 438 196" fill="none" stroke="#8aa2ff" stroke-width="2.5" opacity=".45"/>
-      <path d="M262 196 C 228 0, 472 0, 438 196" fill="none" stroke="url(#rg)" stroke-width="5" stroke-linecap="round"/>
-      <g stroke="#fff" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <path d="M350 104 L350 168" stroke-width="20"/>
-        <path d="M350 116 L312 150 L272 192" stroke-width="11"/>
-        <path d="M350 116 L388 150 L428 192" stroke-width="11"/>
-        <path d="M350 168 L326 200 L342 232" stroke-width="13"/>
-        <path d="M350 168 L374 200 L358 232" stroke-width="13"/>
-      </g>
-      <circle cx="350" cy="80" r="19" fill="#fff"/>
-      <rect x="258" y="184" width="14" height="30" rx="7" transform="rotate(-38 265 199)" fill="#ff6b4a"/>
-      <rect x="428" y="184" width="14" height="30" rx="7" transform="rotate(38 435 199)" fill="#ff6b4a"/>
-      <ellipse cx="350" cy="268" rx="64" ry="6" fill="#000" opacity=".4"/>
-      <g fill="#ffd23f" opacity=".85"><circle cx="150" cy="60" r="2.5"/><circle cx="560" cy="40" r="3"/><circle cx="600" cy="120" r="2"/><circle cx="110" cy="150" r="2"/><circle cx="520" cy="200" r="2.5"/></g>
-    </svg>
-    <div class="when" data-k="date" data-def="일시 추후 안내">일시 추후 안내</div>
+    <div class="when" style="margin-top:44px" data-k="date" data-def="일시 추후 안내">일시 추후 안내</div>
     <div class="where" data-k="place" data-def="장소 추후 안내">장소 추후 안내</div>
     <div class="grid">
       <div class="cell"><b>접수 기간</b><span data-k="period" data-def="추후 안내">추후 안내</span></div>
@@ -522,7 +502,7 @@ main{padding-block:26px 70px}
 </main>
 <div id="certStage" aria-hidden="true" style="position:absolute;left:-12000px;top:0"></div>
 
-<script type="module" src="fb.js?v=1797921533"></script>
+<script type="module" src="fb.js?v=1797921563"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -1117,7 +1097,7 @@ route();
   route();
 })();
 /* 새 버전 확인 */
-const APP_VERSION='1797921533';
+const APP_VERSION='1797921563';
 setInterval(async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const v=(await r.json()).v;if(v&&v!==APP_VERSION&&!$('newVer')){document.body.insertAdjacentHTML('beforeend','<button id="newVer" style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;background:#2f5bff;color:#fff;padding:0 22px;min-height:50px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.2)">새 버전이 있어요 · 눌러서 새로고침</button>');$('newVer').onclick=()=>location.reload()}}catch{}},60000);
 }
 </script>
