@@ -532,7 +532,7 @@ main{padding-block:26px 70px}
 </main>
 <div id="certStage" aria-hidden="true" style="position:absolute;left:-12000px;top:0"></div>
 
-<script type="module" src="fb.js?v=1797922945"></script>
+<script type="module" src="fb.js?v=1797922988"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -835,6 +835,7 @@ $('applyForm').addEventListener('submit',async e=>{e.preventDefault();const m=$(
   const miss=[!d.name&&['apName','이름'],!apG&&['apGender','성별'],d.grade==null&&['apGrade','학년'],!d.phone&&['apPhone','연락처']].filter(Boolean);
   miss.forEach(([i])=>$(i).classList.add('need'));
   if(miss.length){m.innerHTML=`<div class="msg no">${miss.map(x=>x[1]).join(', ')}을(를) 입력해 주세요.</div>`;return}
+  if(!phoneOk(d.phone)){$('apPhone').classList.add('need');m.innerHTML='<div class="msg no">연락처 형식이 맞지 않아요. 예: 010-1234-5678</div>';$('apPhone').focus();return}
   if(!window.FB){m.innerHTML='<div class="msg no">아직 연결 중이에요. 잠시 후 다시 눌러 주세요.</div>';return}
   b.disabled=true;b.textContent='신청 중…';
   try{await FB.apply(d);
@@ -850,6 +851,7 @@ function doneModal(title,msg){$('doneBox')?.remove();document.body.insertAdjacen
 function fmtPhone(v){const d=String(v).replace(/\D/g,'').slice(0,11);
   if(d.startsWith('02')){if(d.length<=2)return d;if(d.length<=5)return d.slice(0,2)+'-'+d.slice(2);if(d.length<=9)return d.slice(0,2)+'-'+d.slice(2,d.length-4)+'-'+d.slice(-4);return d.slice(0,2)+'-'+d.slice(2,6)+'-'+d.slice(6,10)}
   if(d.length<=3)return d;if(d.length<=7)return d.slice(0,3)+'-'+d.slice(3);if(d.length<=10)return d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6);return d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7)}
+const phoneOk=v=>/^(01[016789]-\d{3,4}-\d{4}|02-\d{3,4}-\d{4}|0[3-9]\d-\d{3,4}-\d{4})$/.test(v);
 ['apPhone','gpPhone'].forEach(i=>$(i).addEventListener('input',()=>{const el=$(i),f=fmtPhone(el.value);if(el.value!==f)el.value=f}));
 /* 단체 신청 */
 const GOPTS='<option value="0">유치</option><option value="1">초1</option><option value="2">초2</option><option value="3">초3</option><option value="4">초4</option><option value="5">초5</option><option value="6">초6</option><option value="7">중등</option><option value="8">고등</option><option value="9">성인</option>';
@@ -869,6 +871,7 @@ $('groupForm').addEventListener('submit',async e=>{e.preventDefault();const m=$(
   const rows=[...$('gpRows').children].map(r=>{const [n,sc,g,gr]=r.querySelectorAll('input,select');return {r,n,g,gr,name:n.value.trim(),school:sc.value.trim()}}).filter(x=>x.name);
   let bad=0;rows.forEach(x=>{if(!x.g.value){x.g.classList.add('need');bad++}if(x.gr.value===''){x.gr.classList.add('need');bad++}});
   if(miss.length||!rows.length||bad){m.innerHTML=`<div class="msg no">${[miss.map(x=>x[1]).join(', ')&&miss.map(x=>x[1]).join(', ')+'을(를) 입력해 주세요.',!rows.length&&'참가자를 1명 이상 입력해 주세요.',bad&&'빨간 칸의 성별·학년을 골라 주세요.'].filter(Boolean).join(' ')}</div>`;return}
+  if(!phoneOk(phone)){$('gpPhone').classList.add('need');m.innerHTML='<div class="msg no">연락처 형식이 맞지 않아요. 예: 010-1234-5678</div>';$('gpPhone').focus();return}
   if(!window.FB){m.innerHTML='<div class="msg no">아직 연결 중이에요. 잠시 후 다시 눌러 주세요.</div>';return}
   b.disabled=true;let ok=0,err=null;
   for(const x of rows){b.textContent=`신청 중… ${ok+1}/${rows.length}`;
@@ -1162,7 +1165,7 @@ route();
   route();
 })();
 /* 새 버전 확인 */
-const APP_VERSION='1797922945';
+const APP_VERSION='1797922988';
 setInterval(async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const v=(await r.json()).v;if(v&&v!==APP_VERSION&&!$('newVer')){document.body.insertAdjacentHTML('beforeend','<button id="newVer" style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;background:#2f5bff;color:#fff;padding:0 22px;min-height:50px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.2)">새 버전이 있어요 · 눌러서 새로고침</button>');$('newVer').onclick=()=>location.reload()}}catch{}},60000);
 }
 </script>
