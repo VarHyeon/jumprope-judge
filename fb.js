@@ -65,6 +65,20 @@ window.FB = {
     }
     return null;
   },
+  // 참가 신청 (로그인 없이)
+  async apply(d) {
+    await ready;
+    if (!auth.currentUser) await signInAnonymously(auth);
+    uid = auth.currentUser.uid;
+    await wrap(addDoc(collection(fs, 'applications'), { ...d, status: 'new', at: Date.now() }));
+  },
+  // 첫 화면용 공개 정보: 신청 열림 여부, 대회명·날짜
+  async publicInfo() {
+    const out = { open: true, cert: {} };
+    try { const s = await getDoc(doc(fs, 'state/apply')); if (s.exists()) out.open = s.data().open !== false; } catch {}
+    try { const s = await getDoc(doc(fs, 'cert/settings')); if (s.exists()) out.cert = s.data(); } catch {}
+    return out;
+  },
   async logout() {
     try { if (uid) await deleteDoc(doc(fs, 'members/' + uid)); } catch {}
     await signOut(auth);

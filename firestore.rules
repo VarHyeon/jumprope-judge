@@ -37,7 +37,25 @@ service cloud.firestore {
     match /medals/{id}    { allow read: if isJudge(); allow write: if isAdmin(); }
     match /brackets/{id}  { allow read: if isJudge(); allow write: if isAdmin(); }
     match /people/{id}    { allow read: if isJudge(); allow write: if isAdmin(); }
-    match /cert/{id}      { allow read: if isJudge(); allow write: if isAdmin(); }
-    match /state/{id}     { allow read: if isJudge(); allow write: if isAdmin(); }
+    match /cert/{id}      { allow read: if true; allow write: if isAdmin(); }
+    match /state/{id}     { allow read: if isJudge() || id == 'apply'; allow write: if isAdmin(); }
+
+    // 참가 신청: 누구나 신청(신청 받는 중일 때만), 보기·처리는 관리자
+    function applyOpen() {
+      return !exists(/databases/$(database)/documents/state/apply)
+        || get(/databases/$(database)/documents/state/apply).data.open == true;
+    }
+    match /applications/{id} {
+      allow create: if signedIn() && applyOpen()
+        && request.resource.data.keys().hasOnly(['name','gender','grade','school','team','phone','status','at'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 20
+        && request.resource.data.gender in [1, 2]
+        && request.resource.data.grade is int && request.resource.data.grade >= 0 && request.resource.data.grade <= 9
+        && request.resource.data.school is string && request.resource.data.school.size() <= 30
+        && request.resource.data.team is string && request.resource.data.team.size() <= 30
+        && request.resource.data.phone is string && request.resource.data.phone.size() > 0 && request.resource.data.phone.size() <= 20
+        && request.resource.data.status == 'new';
+      allow read, update, delete: if isAdmin();
+    }
   }
 }
