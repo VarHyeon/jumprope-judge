@@ -77,18 +77,38 @@ main{padding-block:26px 70px}
   .land h2{font-size:clamp(30px,8vw,44px);margin:18px 0 8px}
   .land .sub{color:var(--mute);font-size:16px;margin:0 0 30px}
   .land .primary{max-width:420px;font-size:20px;min-height:64px}
-  .enter{display:block;margin:40vh auto 0;background:transparent;color:var(--mute);font-size:15px;text-decoration:underline;text-underline-offset:3px}
-  @media(max-height:800px){.enter{margin-top:30vh}}
+  .enter{display:block;margin:28px auto 0;background:transparent;color:var(--mute);font-size:15px;text-decoration:underline;text-underline-offset:3px}
+  
   .gseg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);padding:5px;border-radius:14px}
   .gseg button{background:transparent;min-height:48px;font-size:17px;color:var(--mute)}
   .gseg button[aria-pressed=true]{background:var(--acc);color:#fff}
   </style>
+  <style>
+  .poster{position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(160deg,#2f5bff 0%,#1d3fd8 55%,#142c9e 100%);color:#fff;padding:34px 26px 30px;margin-top:4px}
+  .poster .rope{position:absolute;right:-24px;top:-6px;width:210px;opacity:.28}
+  .poster .kick{display:inline-block;background:#ff6b4a;color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:5px 12px;letter-spacing:.02em}
+  .poster h2{font-size:clamp(28px,7.4vw,42px);line-height:1.15;margin:18px 0 26px;max-width:15em;word-break:keep-all;position:relative}
+  .poster dl{display:grid;grid-template-columns:auto 1fr;gap:12px 16px;margin:0 0 28px;font-size:17px;position:relative}
+  .poster dt{font-weight:800;opacity:.75;font-size:14px;padding-top:2px}
+  .poster dd{margin:0;font-weight:700;word-break:keep-all}
+  .poster dd.tbd{opacity:.6;font-weight:500}
+  .poster .primary{background:#fff;color:#1d3fd8;font-size:20px;min-height:62px;position:relative}
+  .poster .primary:disabled{opacity:.7}
+  .poster .state{margin:12px 0 0;font-size:14px;opacity:.85;text-align:center;position:relative}
+  </style>
   <section id="v-landing" hidden>
-    <div class="land">
-      <svg width="96" height="96" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 21C3 4 29 4 25 21" fill="none" stroke="#2f5bff" stroke-width="2.2" stroke-linecap="round"/><rect x="4.5" y="19" width="5" height="9" rx="2.5" fill="#ff6b4a"/><rect x="22.5" y="19" width="5" height="9" rx="2.5" fill="#ff6b4a"/></svg>
+    <div class="poster">
+      <svg class="rope" viewBox="0 0 200 200" aria-hidden="true"><path d="M40 150C10 20 190 20 160 150" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="7" stroke-linecap="round"/><rect x="28" y="140" width="22" height="44" rx="11" fill="#ff6b4a"/><rect x="150" y="140" width="22" height="44" rx="11" fill="#ff6b4a"/><circle cx="100" cy="92" r="12" fill="#fff"/><path d="M100 106v34M100 114l-18 14M100 114l18 14M100 140l-12 22M100 140l12 22" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/></svg>
+      <span class="kick">참가자 모집</span>
       <h2 id="landTitle">제15회 2027 남구청장배 생활체육 줄넘기대회</h2>
-      <p class="sub" id="landSub">참가 신청을 받고 있어요.</p>
+      <dl>
+        <dt>일시</dt><dd id="landDate" class="tbd">추후 안내</dd>
+        <dt>장소</dt><dd id="landPlace" class="tbd">추후 안내</dd>
+        <dt>주최</dt><dd id="landOrg" class="tbd">추후 안내</dd>
+        <dt>종목</dt><dd>오래뛰기 · 이중뛰기 · 8자 마라톤 · 긴줄손가위바위보</dd>
+      </dl>
       <button class="primary" type="button" id="goApply">참가 신청하기</button>
+      <p class="state" id="landSub">참가 신청을 받고 있어요.</p>
     </div>
     <button type="button" class="enter" id="goLogin">심판 · 관리자 입장</button>
   </section>
@@ -394,10 +414,12 @@ main{padding-block:26px 70px}
   <section id="v-certs" hidden>
     <div class="pageh"><a href="#" aria-label="뒤로">‹</a><h2>상장 만들기</h2></div>
     <form class="card" id="certForm" style="margin-bottom:16px">
+      <p class="hint" style="margin:0 0 12px">여기 입력한 대회명 · 날짜 · 장소 · 주최가 첫 화면 포스터와 상장에 함께 쓰여요.</p>
       <div class="field" style="margin-bottom:12px"><label class="l" for="cTitle">대회명</label><input id="cTitle" placeholder="제15회 2027 남구청장배 생활체육 줄넘기대회" maxlength="60"></div>
       <div class="two2">
-        <div><label class="l" for="cDate">날짜</label><input id="cDate" placeholder="예: 2026년 12월 27일" maxlength="30"></div>
-        <div><label class="l" for="cOrg">주최 (상장 맨 아래 이름)</label><input id="cOrg" placeholder="예: 행복초등학교장" maxlength="40"></div>
+        <div><label class="l" for="cDate">날짜</label><input id="cDate" placeholder="예: 2027년 5월 15일(토) 오전 9시" maxlength="30"></div>
+        <div><label class="l" for="cOrg">주최 (상장 맨 아래 이름)</label><input id="cOrg" placeholder="예: 남구청장" maxlength="40"></div>
+        <div><label class="l" for="cPlace">장소 (첫 화면에 표시)</label><input id="cPlace" placeholder="예: 남구 국민체육센터" maxlength="60"></div>
       </div>
       <button type="submit" style="margin-top:14px">설정 저장</button> <span class="hint" id="certSaved"></span>
     </form>
@@ -454,7 +476,7 @@ main{padding-block:26px 70px}
 </main>
 <div id="certStage" aria-hidden="true" style="position:absolute;left:-12000px;top:0"></div>
 
-<script type="module" src="fb.js?v=1797920849"></script>
+<script type="module" src="fb.js?v=1797921269"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -738,7 +760,8 @@ S.apps=[];S.applyOpen=true;let pubLoaded=false;
 async function loadPublic(){if(pubLoaded||!window.FB)return;pubLoaded=true;
   try{const info=await FB.publicInfo();S.applyOpen=info.open;const c=info.cert||{};
     if(c.title)$('landTitle').textContent=c.title;
-    $('landSub').textContent=S.applyOpen?([c.date,'참가 신청을 받고 있어요.'].filter(Boolean).join(' · ')):'참가 신청이 마감됐어요.';
+    for(const [id,k] of [['landDate','date'],['landPlace','place'],['landOrg','org']]){const v=String(c[k]||'').trim();$(id).textContent=v||'추후 안내';$(id).classList.toggle('tbd',!v)}
+    $('landSub').textContent=S.applyOpen?'참가 신청을 받고 있어요.':'참가 신청이 마감됐어요.';
     $('goApply').disabled=!S.applyOpen;$('apBtn').disabled=!S.applyOpen;if(!S.applyOpen)$('goApply').textContent='신청 마감';
   }catch{pubLoaded=false}}
 $('goApply').addEventListener('click',()=>{location.hash='apply'});
@@ -931,9 +954,9 @@ $('saveBib').addEventListener('click',async()=>{if(bibBlob)await saveFile('배�
 
 /* ---------- 상장 ---------- */
 let certDirty=false;
-['cTitle','cDate','cOrg'].forEach(i=>$(i).addEventListener('input',()=>{certDirty=true;renderCertPreview()}));
+['cTitle','cDate','cOrg','cPlace'].forEach(i=>$(i).addEventListener('input',()=>{certDirty=true;renderCertPreview()}));
 $('certForm').addEventListener('submit',async e=>{e.preventDefault();if(!S.db)return;
-  try{await S.db.doc('cert/settings').set({title:$('cTitle').value.trim(),date:$('cDate').value.trim(),org:$('cOrg').value.trim()});certDirty=false;$('certSaved').textContent='✓ 저장됨'}catch{$('certSaved').textContent='저장하지 못했어요.'}});
+  try{await S.db.doc('cert/settings').set({title:$('cTitle').value.trim(),date:$('cDate').value.trim(),org:$('cOrg').value.trim(),place:$('cPlace').value.trim()});certDirty=false;$('certSaved').textContent='✓ 저장됨'}catch{$('certSaved').textContent='저장하지 못했어요.'}});
 const certCfg=()=>({title:$('cTitle').value.trim()||S.cert.title||'제15회 2027 남구청장배 생활체육 줄넘기대회',date:$('cDate').value.trim()||S.cert.date||'',org:$('cOrg').value.trim()||S.cert.org||''});
 function awards(){
   const out=[],best={};
@@ -969,7 +992,7 @@ function renderCertPreview(){
 }
 function renderCerts(){
   fillVals($('cSc'),S.peopleList.map(p=>p.school),'전체 학교');fillVals($('cTm'),S.peopleList.map(p=>p.team),'전체 소속');
-  if(!certDirty){for(const [i,k] of [['cTitle','title'],['cDate','date'],['cOrg','org']])if(document.activeElement!==$(i))$(i).value=S.cert[k]||''}
+  if(!certDirty){for(const [i,k] of [['cTitle','title'],['cDate','date'],['cOrg','org'],['cPlace','place']])if(document.activeElement!==$(i))$(i).value=S.cert[k]||''}
   const l=certList();
   $('mkPdf').textContent=`PDF 만들기 (${l.length}장)`;$('mkPdf').disabled=!l.length;
   $('cTable').innerHTML=`<thead><tr><th>상</th><th>이름</th><th>학교 · 소속</th><th>부문</th><th>기록</th></tr></thead><tbody>${l.length?l.map(a=>`<tr><td><span class="md ${a.rank===1?'g':a.rank===2?'s':'b'}">${esc(a.award)}</span></td><td><b>${esc(a.name||(a.bib?a.bib+'번':''))}</b>${a.bib?` <span class="mini">${esc(a.bib)}</span>`:''}</td><td>${esc(a.aff)}</td><td>${esc(EV[a.event].name)}${a.div?' · '+esc(a.div):''}</td><td>${esc(a.record)}</td></tr>`).join(''):'<tr><td colspan="5" class="hint">아직 입상자가 없어요. 메달 기준과 기록, 토너먼트 결과가 있어야 해요.</td></tr>'}</tbody>`;
@@ -1038,7 +1061,7 @@ route();
   route();
 })();
 /* 새 버전 확인 */
-const APP_VERSION='1797920849';
+const APP_VERSION='1797921269';
 setInterval(async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const v=(await r.json()).v;if(v&&v!==APP_VERSION&&!$('newVer')){document.body.insertAdjacentHTML('beforeend','<button id="newVer" style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;background:#2f5bff;color:#fff;padding:0 22px;min-height:50px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.2)">새 버전이 있어요 · 눌러서 새로고침</button>');$('newVer').onclick=()=>location.reload()}}catch{}},60000);
 }
 </script>
