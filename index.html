@@ -167,7 +167,6 @@ main{padding-block:26px 70px}
       <div class="field"><div class="l">성별 <span class="req">*</span></div><div class="gseg" id="apGender" role="group" aria-label="성별"><button type="button" data-g="1">남</button><button type="button" data-g="2">여</button></div></div>
       <div class="field"><label class="l" for="apGrade">학년 <span class="req">*</span></label><select id="apGrade"><option value="">학년 선택</option><option value="0">유치부</option><option value="1">초등부 1학년</option><option value="2">초등부 2학년</option><option value="3">초등부 3학년</option><option value="4">초등부 4학년</option><option value="5">초등부 5학년</option><option value="6">초등부 6학년</option><option value="7">중등부</option><option value="8">고등부</option><option value="9">성인부</option></select></div>
       <div class="field"><label class="l" for="apSchool">학교명</label><input id="apSchool" maxlength="30" placeholder="예: 행복초등학교"></div>
-      <div class="field"><label class="l" for="apTeam">단체명 (팀)</label><input id="apTeam" maxlength="30" placeholder="예: 행복초 줄넘기부"></div>
       <div class="field"><label class="l" for="apPhone">연락처 <span class="req">*</span></label><input id="apPhone" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="010-0000-0000 (보호자 연락처)"><p class="hint" style="margin:6px 0 0">연락처는 대회 운영 안내에만 쓰이고, 관리자만 볼 수 있어요.</p></div>
       <button class="primary" type="submit" id="apBtn">신청하기</button>
       <div id="apMsg" aria-live="polite"></div>
@@ -533,7 +532,7 @@ main{padding-block:26px 70px}
 </main>
 <div id="certStage" aria-hidden="true" style="position:absolute;left:-12000px;top:0"></div>
 
-<script type="module" src="fb.js?v=1797922361"></script>
+<script type="module" src="fb.js?v=1797922597"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -832,7 +831,7 @@ let apG='';
 $('apGender').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;apG=b.dataset.g;for(const x of $('apGender').children)x.setAttribute('aria-pressed',x.dataset.g===apG);$('apGender').classList.remove('need')});
 ['apName','apGrade','apPhone'].forEach(i=>$(i).addEventListener('input',()=>$(i).classList.remove('need')));
 $('applyForm').addEventListener('submit',async e=>{e.preventDefault();const m=$('apMsg'),b=$('apBtn');
-  const d={name:$('apName').value.trim(),gender:Number(apG),grade:$('apGrade').value===''?null:Number($('apGrade').value),school:$('apSchool').value.trim(),team:$('apTeam').value.trim(),phone:$('apPhone').value.trim()};
+  const d={name:$('apName').value.trim(),gender:Number(apG),grade:$('apGrade').value===''?null:Number($('apGrade').value),school:$('apSchool').value.trim(),team:'',phone:$('apPhone').value.trim()};
   const miss=[!d.name&&['apName','이름'],!apG&&['apGender','성별'],d.grade==null&&['apGrade','학년'],!d.phone&&['apPhone','연락처']].filter(Boolean);
   miss.forEach(([i])=>$(i).classList.add('need'));
   if(miss.length){m.innerHTML=`<div class="msg no">${miss.map(x=>x[1]).join(', ')}을(를) 입력해 주세요.</div>`;return}
@@ -840,7 +839,7 @@ $('applyForm').addEventListener('submit',async e=>{e.preventDefault();const m=$(
   b.disabled=true;b.textContent='신청 중…';
   try{await FB.apply(d);
     m.innerHTML=`<div class="msg ok">✓ ${esc(d.name)} 님 신청이 접수됐어요. 참가번호는 대회 전에 안내해 드려요.</div><button type="button" class="primary" id="apMore" style="margin-top:10px;background:var(--soft);color:var(--ink)">한 명 더 신청하기</button>`;
-    $('applyForm').querySelectorAll('input').forEach(i=>{if(i.id!=='apSchool'&&i.id!=='apTeam'&&i.id!=='apPhone')i.value=''});$('apGrade').value='';apG='';for(const x of $('apGender').children)x.setAttribute('aria-pressed','false');
+    $('applyForm').querySelectorAll('input').forEach(i=>{if(i.id!=='apSchool'&&i.id!=='apPhone')i.value=''});$('apGrade').value='';apG='';for(const x of $('apGender').children)x.setAttribute('aria-pressed','false');
     window.scrollTo(0,document.body.scrollHeight)}
   catch(err){m.innerHTML=`<div class="msg no">${err?.code==='invalid_argument'?'신청이 마감됐거나 입력 내용이 올바르지 않아요.':err?.code==='auth'?'접속 준비가 안 됐어요. 관리자에게 알려주세요.':'신청하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.'}<br><small style="font-weight:500;opacity:.7">오류 코드: ${esc(err?.raw||err?.message||err?.code||'unknown')}</small></div>`}
   finally{b.disabled=!S.applyOpen;b.textContent='신청하기'}});
@@ -1155,7 +1154,7 @@ route();
   route();
 })();
 /* 새 버전 확인 */
-const APP_VERSION='1797922361';
+const APP_VERSION='1797922597';
 setInterval(async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const v=(await r.json()).v;if(v&&v!==APP_VERSION&&!$('newVer')){document.body.insertAdjacentHTML('beforeend','<button id="newVer" style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;background:#2f5bff;color:#fff;padding:0 22px;min-height:50px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.2)">새 버전이 있어요 · 눌러서 새로고침</button>');$('newVer').onclick=()=>location.reload()}}catch{}},60000);
 }
 </script>
