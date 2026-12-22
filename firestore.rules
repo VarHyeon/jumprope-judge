@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function pins() { return get(/databases/$(database)/documents/secrets/pins).data; }
+    function signedIn() { return request.auth != null; }
+    function isJudge() { return signedIn() && exists(/databases/$(database)/documents/members/$(request.auth.uid)); }
+    function isAdmin() { return isJudge() && get(/databases/$(database)/documents/members/$(request.auth.uid)).data.role == 'admin'; }
+
+    // PIN 보관: 앱에서는 읽거나 쓸 수 없음 (Firebase 콘솔에서만 수정)
+    match /secrets/{id} {
+      allow read, write: if false;
+    }
+
+    // 로그인한 심판: 이름 + 맞는 PIN이어야 등록됨
+    match /members/{uid} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 20
+        && ((request.resource.data.role == 'admin' && request.resource.data.pin == pins().admin)
+         || (request.resource.data.role == 'judge' && request.resource.data.pin == pins().judge));
+    }
+
+    // 기록·경기 결과: 심판은 입력, 수정·삭제는 관리자
+    match /records/{id} {
+      allow read, create: if isJudge();
+      allow update, delete: if isAdmin();
+    }
+    match /matches/{id} {
+      allow read, create: if isJudge();
+      allow update, delete: if isAdmin();
+    }
+
+    // 설정류: 심판은 보기만, 관리자만 수정
+    match /divisions/{id} { allow read: if isJudge(); allow write: if isAdmin(); }
+    match /medals/{id}    { allow read: if isJudge(); allow write: if isAdmin(); }
+    match /brackets/{id}  { allow read: if isJudge(); allow write: if isAdmin(); }
+    match /people/{id}    { allow read: if isJudge(); allow write: if isAdmin(); }
+    match /cert/{id}      { allow read: if isJudge(); allow write: if isAdmin(); }
+    match /state/{id}     { allow read: if isJudge(); allow write: if isAdmin(); }
+  }
+}

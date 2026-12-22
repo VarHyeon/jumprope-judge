@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>줄넘기 대회 심판</title>
+<meta name="theme-color" content="#2f5bff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="줄넘기 심판">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1116);--soft:light-dark(#f4f5f8,#1a1d25);--ink:light-dark(#15171c,#eceef3);--mute:light-dark(#6b7080,#979cab);--line:light-dark(#e6e8ee,#2a2e3a);--acc:light-dark(#2f5bff,#7b96ff);--accbg:light-dark(#eef2ff,#1d2440);--gold:#d9a400;--silver:#9aa1ac;--bronze:#c27a3e;--bad:light-dark(#d23b26,#ff826d);--ok:light-dark(#0f8a55,#4fd69a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:0;background:var(--soft);padding:0 16px;font-weight:700}
+input,select,textarea{min-height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 14px;font-size:16px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);outline:none}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+.scroll{overflow-x:auto}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:10px;min-height:60px}
+header .logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit;font-weight:800;font-size:18px;letter-spacing:-.02em;margin-right:auto}
+.me{display:flex;align-items:center;gap:6px;font-size:14px}
+.me b{font-weight:700}
+.tag{font-size:12px;font-weight:800;color:var(--acc);background:var(--accbg);border-radius:999px;padding:3px 8px}
+.me button{min-height:36px;font-size:13px;padding:0 10px;background:transparent;color:var(--mute)}
+</style>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 21C3 4 29 4 25 21" fill="none" stroke="#2f5bff" stroke-width="2.6" stroke-linecap="round"/><rect x="4.5" y="19" width="5" height="9" rx="2.5" fill="#ff6b4a"/><rect x="22.5" y="19" width="5" height="9" rx="2.5" fill="#ff6b4a"/></svg>
+      줄넘기 대회
+    </a>
+    <div class="me" id="who" hidden><b id="whoName"></b><span class="tag" id="whoRole" hidden>관리자</span><button id="rename" type="button">로그아웃</button></div>
+  </div>
+</header>
+
+<style>
+main{padding-block:26px 70px}
+.pageh{display:flex;align-items:center;gap:6px;margin-bottom:20px}
+.pageh a{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;text-decoration:none;color:var(--ink);font-size:22px;margin-left:-8px}
+.pageh h2{font-size:24px}
+.card{background:var(--soft);border-radius:20px;padding:20px}
+.banner{border-radius:14px;padding:12px 16px;margin-bottom:18px;background:light-dark(#fff3ef,#3a1f19);color:var(--bad);font-size:15px;font-weight:600}
+.l{display:block;font-weight:700;margin:0 0 8px;font-size:14px;color:var(--mute)}
+.field{margin-bottom:22px}
+.big{font-size:30px;font-weight:800;min-height:66px;text-align:center}
+.primary{background:var(--acc);color:#fff;font-size:18px;min-height:58px;width:100%}
+.primary:disabled{opacity:.5;cursor:default}
+.hint{color:var(--mute);font-size:14px}
+.sect{font-weight:800;color:var(--mute);font-size:13px;margin:30px 0 10px}
+</style>
+<main class="wrap">
+  <div id="banner" class="banner" hidden></div>
+
+  <!-- 이름 -->
+  <section id="v-login" hidden>
+    <form id="loginForm" style="max-width:420px;margin:8vh auto 0">
+      <h2 style="font-size:30px">안녕하세요, 심판님</h2>
+      <p class="hint" style="margin:8px 0 26px">이름과 대회 PIN을 입력해 주세요. 이름은 기록과 함께 저장돼요.</p>
+      <div class="field" style="margin-bottom:12px"><input id="nameIn" autocomplete="name" placeholder="이름" maxlength="20" required></div>
+      <div class="field"><input id="pinIn" type="password" inputmode="numeric" autocomplete="off" placeholder="대회 PIN" maxlength="20" required></div>
+      <button class="primary" type="submit" id="loginBtn">시작하기</button>
+      <div id="loginMsg" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <!-- 홈 -->
+  <style>
+  .menu{display:grid;gap:10px}
+  .menu a{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;background:var(--soft);border-radius:18px;padding:18px}
+  .menu a::after{content:"›";margin-left:auto;font-size:24px;color:var(--mute)}
+  .menu i{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px;color:#fff}
+  .menu b{display:block;font-size:17px}
+  .menu span{font-size:14px;color:var(--mute)}
+  .hello{font-size:26px;margin-bottom:20px}
+  .livebox{background:var(--accbg);border-radius:18px;padding:16px;margin-bottom:14px}
+  .livebtns{display:flex;flex-wrap:wrap;gap:6px}.livebtns button{background:var(--bg);min-height:44px}
+  .livebtns button[aria-pressed=true]{background:var(--acc);color:#fff}
+  .menu a.off{opacity:.4;pointer-events:none}
+  .menu a.on{outline:2.5px solid var(--acc)}
+  .menu a .now{margin-left:auto;font-size:12px;font-weight:800;color:#fff;background:var(--acc);border-radius:999px;padding:3px 9px;flex:none}
+  .menu a.on::after{content:none}
+  </style>
+  <section id="v-home" hidden>
+    <h2 class="hello" id="hello"></h2>
+    <div class="livebox" id="liveBox" hidden>
+      <div class="l" style="margin-bottom:8px">지금 진행 중인 종목 <span class="hint" style="font-weight:500">· 심판은 여기서 고른 종목만 들어갈 수 있어요</span></div>
+      <div class="livebtns" id="liveBtns"><button type="button" data-v="long">오래뛰기</button><button type="button" data-v="double">이중뛰기</button><button type="button" data-v="marathon">8자 마라톤</button><button type="button" data-v="rps">긴줄손가위바위보</button><button type="button" data-v="">모두 닫기</button></div>
+    </div>
+    <p class="hint" id="liveNote" hidden></p>
+    <nav class="menu" id="evMenu">
+      <a href="#in-long" data-live="long"><i style="background:#2f5bff">오래</i><div><b>오래뛰기</b><span>참가번호 · 금 · 은 · 동</span></div></a>
+      <a href="#in-double" data-live="double"><i style="background:#6d4aff">이중</i><div><b>이중뛰기</b><span>참가번호 · 개수</span></div></a>
+      <a href="#in-marathon" data-live="marathon"><i style="background:#ff6b4a">8자</i><div><b>8자 마라톤</b><span>팀 · 개수</span></div></a>
+      <a href="#t-rps" data-live="rps"><i style="background:#13a86b">가위</i><div><b>긴줄손가위바위보</b><span>토너먼트 경기 결과</span></div></a>
+    </nav>
+    <div id="adminMenu" hidden>
+      <div class="sect">관리자</div>
+      <nav class="menu">
+        <a href="#divisions"><i style="background:#6b7080">부</i><div><b>참여부 관리</b><span>참여부 추가 · 수정 · 삭제</span></div></a>
+        <a href="#medals"><i style="background:var(--gold)">메달</i><div><b>메달 기준</b><span>이중뛰기 참여부별 금 · 은 · 동 조건</span></div></a>
+        <a href="#teams"><i style="background:#8b5cf6">팀</i><div><b>토너먼트 팀 입력</b><span>긴줄손가위바위보 참가 팀 선택 · 대진표 만들기</span></div></a>
+        <a href="#results"><i style="background:#15171c">종합</i><div><b>기록 종합</b><span>전체 기록과 메달 현황</span></div></a>
+        <a href="#people"><i style="background:#0e9fb3">명단</i><div><b>참가자 명단</b><span>엑셀 업로드 · 참가번호 자동 부여</span></div></a>
+        <a href="#bibs"><i style="background:#e11d48">배번</i><div><b>배번표 만들기</b><span>참가번호 배번표를 PDF로</span></div></a>
+        <a href="#certs"><i style="background:#c2410c">상장</i><div><b>상장 만들기</b><span>입상자 상장을 PDF로</span></div></a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- 기록 입력 -->
+  <style>
+  .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--soft);padding:5px;border-radius:14px}
+  .seg button{background:transparent;min-height:48px;font-size:16px;padding:0 6px;color:var(--mute)}
+  .seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .mdseg button[aria-pressed=true][data-md=g]{background:var(--gold);color:#fff}.mdseg button[aria-pressed=true][data-md=s]{background:var(--silver);color:#fff}.mdseg button[aria-pressed=true][data-md=b]{background:var(--bronze);color:#fff}
+  .mdseg.need{outline:2px solid var(--bad);outline-offset:3px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips button{min-height:48px;font-size:16px}
+  .chips button[aria-pressed=true]{background:var(--acc);color:#fff}
+  .stepper{display:grid;grid-template-columns:66px 1fr 66px;gap:8px}
+  .stepper button{font-size:26px;min-height:66px}
+  .msg{border-radius:14px;padding:14px 16px;font-weight:700;margin-top:14px}
+  .msg.ok{background:light-dark(#e8f7ef,#13301f);color:var(--ok)}
+  .msg.no{background:light-dark(#fff3ef,#3a1f19);color:var(--bad)}
+  .req{color:var(--bad)}
+  .need{outline:2px solid var(--bad);outline-offset:3px;border-radius:12px}
+  .mine{list-style:none;padding:0;margin:0}
+  .mine li{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;flex-wrap:wrap}
+  .mine li:last-child{border:0}
+  .md{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;color:#fff;vertical-align:1px}
+  .md.g{background:var(--gold)}.md.s{background:var(--silver)}.md.b{background:var(--bronze)}.md.n{background:var(--line);color:var(--mute)}
+  </style>
+  <section id="v-input" hidden>
+    <div class="pageh"><a href="#" aria-label="뒤로">‹</a><h2 id="inTitle">기록 입력</h2></div>
+    <form id="recForm" novalidate>
+      <div class="field" id="teamField" hidden>
+        <label class="l" for="teamSel">팀 <span class="req">*</span></label>
+        <select id="teamSel" class="big" style="font-size:22px"></select>
+      </div>
+      <div class="field" id="bibField">
+        <label class="l" for="bib">참가번호 <span class="req">*</span></label>
+        <input id="bib" class="big" inputmode="numeric" autocomplete="off" placeholder="배번표 번호" maxlength="10">
+        <div id="bibWho" class="who2" aria-live="polite"></div>
+      </div>
+      <div class="field" id="cntField">
+        <label class="l" for="cnt"><span id="cntLabel">개수</span> <span class="req">*</span></label>
+        <div class="stepper">
+          <button type="button" id="minus" aria-label="1 빼기">−</button>
+          <input id="cnt" class="big" inputmode="numeric" autocomplete="off" placeholder="0" maxlength="5">
+          <button type="button" id="plus" aria-label="1 더하기">+</button>
+        </div>
+      </div>
+      <div class="field" id="mdField" hidden>
+        <div class="l">메달 <span class="req">*</span></div>
+        <div class="seg mdseg" id="mdSeg" role="group" aria-label="메달"><button type="button" data-md="g">금</button><button type="button" data-md="s">은</button><button type="button" data-md="b">동</button></div>
+      </div>
+      <button class="primary" id="saveBtn" type="submit">저장</button>
+      <div id="saveMsg" aria-live="polite"></div>
+    </form>
+    <div class="sect" id="mineT">내가 입력한 기록</div>
+    <div class="card" style="padding:4px 20px"><ul class="mine" id="mine"></ul></div>
+  </section>
+
+  <!-- 토너먼트 -->
+  <style>
+  .podium{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-bottom:18px}
+  .podium div{background:var(--soft);border-radius:16px;padding:12px 14px}
+  .podium b{display:block;font-size:18px}
+  .bracket{overflow-x:auto;padding:0 18px 12px;margin-inline:calc(50% - 50vw)}
+  .bwrap{margin-inline:auto}
+  .bwrap{position:relative}
+  .bwrap svg{position:absolute;inset:0;pointer-events:none}
+  .bwrap path{fill:none;stroke:var(--line);stroke-width:2}
+  .bwrap path.on{stroke:var(--acc);stroke-width:2.5}
+  .rh{position:absolute;top:0;font-size:13px;font-weight:800;color:var(--mute)}
+  .match{position:absolute;background:var(--soft);border-radius:16px;padding:6px;display:flex;flex-direction:column;gap:4px;overflow:hidden}
+  .match button{display:flex;width:100%;justify-content:space-between;align-items:center;background:var(--bg);margin:0;font-size:15px;text-align:start;min-height:44px;height:44px;gap:6px;padding:0 12px;flex:none}
+  .match button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .match button small{flex:none;font-size:11px}
+  .match button:disabled{cursor:default;opacity:1}
+  .match button.win{background:var(--acc);color:#fff}
+  .match button.lose{color:var(--mute);text-decoration:line-through;background:transparent}
+  .match button.armed{outline:2.5px solid var(--acc)}
+  .match button.tbd{color:var(--mute);background:transparent;font-weight:500}
+  .match .by{font-size:11px;color:var(--mute);padding:0 6px;display:flex;justify-content:space-between;gap:4px;align-items:center;min-height:18px}
+  .match .by button{display:inline;width:auto;min-height:22px;height:22px;background:transparent;color:var(--bad);font-size:11px;padding:0 4px}
+  .match.champ{background:var(--accbg);justify-content:center;text-align:center}
+  .match.champ small{font-size:12px;color:var(--mute);font-weight:700}
+  .match.champ b{font-size:17px}
+  </style>
+  <section id="v-tour" hidden>
+    <div class="pageh"><a href="#" aria-label="뒤로">‹</a><h2 id="tourTitle"></h2></div>
+    <p class="hint" style="margin-top:-10px">이긴 팀을 누르고, 한 번 더 누르면 기록돼요.</p>
+    <div id="podium" class="podium"></div>
+    <div id="bracket" class="bracket"></div>
+  </section>
+
+  <!-- 참여부 -->
+  <style>
+  .row{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:8px}
+  .add{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:14px}
+  .add button{background:var(--acc);color:#fff}
+  .del{background:transparent;color:var(--mute)}
+  .dvblock{padding:10px 0 14px;border-bottom:1px solid var(--line)}.dvblock:last-child{border:0}
+  .gchips{display:flex;flex-wrap:wrap;gap:6px}.gchips button{min-height:38px;font-size:14px;padding:0 12px;background:var(--bg)}
+  .gchips button[aria-pressed=true]{background:var(--acc);color:#fff}
+  .del[data-armed]{background:var(--bad);color:#fff}
+  </style>
+  <section id="v-divisions" hidden>
+    <div class="pageh"><a href="#" aria-label="뒤로">‹</a><h2>참여부 관리</h2></div>
+    <div class="card">
+      <div id="dvList"></div>
+      <form class="add" id="dvAdd"><input placeholder="예: 1~2학년부" maxlength="30" id="dvNew" aria-label="새 참여부"><button>추가</button></form>
+    </div>
+    <p class="hint" id="dvInfo" style="font-weight:700"></p>
+    <button type="button" id="seedBtn" hidden style="margin-bottom:10px">기본 참여부 · 메달 기준 불러오기</button>
+    <p class="hint">참여부마다 해당하는 학년을 눌러 켜 주세요. 심판이 참가번호를 입력하면 참가자 학년으로 참여부가 자동으로 정해져요. 이름을 고친 뒤 다른 곳을 누르면 저장되고, 삭제는 한 번 더 눌러야 실행돼요.</p>
+  </section>
+
+  <!-- 메달 기준 -->
+  <style>
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  tr:last-child td{border-bottom:0}
+  th{font-size:13px;color:var(--mute);font-weight:700}
+  .mt input{text-align:center;font-weight:800;min-height:46px;padding:0 6px}
+  .mt th:not(:first-child){text-align:center}
+  </style>
+  <section id="v-medals" hidden>
+    <div class="pageh"><a href="#" aria-label="뒤로">‹</a><h2>메달 기준</h2></div>
+    <p class="hint" style="margin-top:-10px">입력한 값 <b>이상</b>이면 해당 메달이에요. 비워 두면 그 메달은 없어요.</p>
+    <div class="card" style="margin-bottom:10px"><h3 style="font-size:18px;margin-bottom:8px">이중뛰기 <span class="hint">(개)</span></h3><div class="scroll"><table class="mt" id="mtDouble"></table></div></div>
+    <p class="hint">오래뛰기는 심판이 기록을 입력할 때 금·은·동을 직접 골라요.</p>
+  </section>
+
+  <!-- 팀 입력 -->
+  <style>
+  textarea{min-height:200px;padding:12px 14px;line-height:1.6;resize:vertical}
+  .tcard{margin-bottom:14px}
+  .tlist{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr))}
+  .tlist button{display:flex;justify-content:space-between;align-items:center;background:var(--bg);text-align:start;min-height:48px;gap:6px}
+  .tlist button small{color:var(--mute);font-weight:500}
+  .tlist button[aria-pressed=true]{background:var(--acc);color:#fff}.tlist button[aria-pressed=true] small{color:rgba(255,255,255,.8)}
+  .tcard .bar{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+  .tcard .bar button{background:var(--acc);color:#fff}
+  .tcard .bar button[data-armed]{background:var(--bad)}
+  </style>
+  <section id="v-teams" hidden>
+    <div class="pageh"><a href="#" aria-label="뒤로">‹</a><h2>토너먼트 팀 입력</h2></div>
+    <p class="hint" style="margin-top:-10px">참가자 명단의 단체(팀) 중 긴줄손가위바위보에 나가는 팀을 켜 주세요. 켠 팀이 목록 순서대로 1-2, 3-4… 대진이 짜이고, 짝이 안 맞으면 마지막 팀이 부전승이에요.</p>
+    <div class="card tcard"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px"><h3 style="font-size:18px">긴줄손가위바위보</h3><span><button type="button" id="tAll" style="min-height:36px;font-size:13px">모두 켜기</button> <button type="button" id="tNone" style="min-height:36px;font-size:13px">모두 끄기</button></span></div>
+      <div id="tList" class="tlist"></div>
+      <div class="bar"><button type="button" class="gen" data-ev="rps">대진표 만들기</button><span class="hint" id="infoRps"></span></div></div>
+  </section>
+
+  <!-- 참가자 명단 -->
+  <style>
+  .who2{min-height:24px;margin-top:8px;text-align:center;font-weight:700;font-size:15px}
+  .who2.no{color:var(--bad);font-weight:600}
+  .filebtn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 18px;border-radius:12px;background:var(--acc);color:#fff;font-weight:700;cursor:pointer}
+  .filebtn input{position:absolute;width:1px;height:1px;opacity:0}
+  .filebtn:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+  .sum{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+  .sum span{background:var(--bg);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px}
+  .sum .e{color:var(--bad)}
+  .ptools{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin:18px 0 8px}
+  @media(max-width:600px){.ptools{grid-template-columns:1fr 1fr}.ptools input{grid-column:1/-1}}
+  .mini{font-size:13px;color:var(--mute)}
+  </style>
+  <section id="v-people" hidden>
+    <div class="pageh"><a href="#" aria-label="뒤로">‹</a><h2>참가자 명단</h2></div>
+    <div class="card">
+      <p style="margin:0 0 6px">엑셀 첫 줄에 <b>이름 · 성별 · 학년 · 학교명 · 단체명</b> 열을 넣어 주세요.</p>
+      <p class="hint" style="margin:0 0 16px">양식의 성별·학년 칸은 목록에서 고르게 되어 있어요. 참가번호 4자리는 자동으로 붙어요. 첫째 자리는 성별(남 1 · 여 2), 둘째 자리는 학년(유치 0 · 초1~6 · 중등 7 · 고등 8 · 성인 9), 셋째·넷째 자리는 같은 성별·학년 안에서 올린 순서예요. 이미 있는 사람은 번호가 그대로 유지돼요.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label class="filebtn"><input type="file" id="xlsIn" accept=".xlsx,.xls,.csv">엑셀 파일 고르기</label><button type="button" id="tplBtn" style="min-height:50px">업로드 양식 받기</button><span class="hint" id="tplMsg"></span></div>
+      <div id="upPrev"></div>
+    </div>
+    <div class="ptools"><input id="pq" placeholder="이름 · 번호 · 학교 검색" aria-label="참가자 검색"><button id="pXlsx" type="button">엑셀로 내려받기</button><button id="pClear" type="button" class="del">전체 삭제</button></div>
+    <p class="hint" id="pInfo" style="margin:0 0 8px"></p>
+    <div class="card" style="padding:4px 16px"><table class="stack" id="pTable"></table></div>
+  </section>
+
+  <!-- 배번표 -->
+  <style>
+  .bpage{width:794px;height:1123px;background:#fff;display:grid;box-sizing:border-box;font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;color:#111}
+  .bpage.n1{grid-template-rows:1fr}.bpage.n2{grid-template-rows:1fr 1fr}.bpage.n4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+  .bib{position:relative;margin:14px;border:2px dashed #c9ced8;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-size:calc(16px*var(--k))}
+  .bib .bt{position:absolute;top:0;left:0;right:0;background:#2f5bff;color:#fff;font-weight:800;padding:.7em 2.2em;font-size:1.25em;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bib .bt.g2{background:#ff5a7a}
+  .bib .bn{font-size:12.5em;font-weight:900;line-height:1;letter-spacing:-.02em;margin-top:.45em;font-variant-numeric:tabular-nums}
+  .bib .bname{font-size:2.6em;font-weight:800;margin-top:.2em}
+  .bib .baff{font-size:1.4em;color:#555;margin-top:.35em;padding:0 1.5em}
+  .bib .pin{position:absolute;width:.9em;height:.9em;border:2px solid #c9ced8;border-radius:50%}
+  .bib .pin.a{left:1em;bottom:1em}.bib .pin.b{right:1em;bottom:1em}.bib .pin.c{left:1em;top:4em}.bib .pin.d{right:1em;top:4em}
+  .bprev{position:relative;overflow:hidden;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,.12);background:#fff;max-width:420px}
+  .bprev>.bpage{position:absolute;left:0;top:0;transform-origin:0 0}
+  </style>
+  <section id="v-bibs" hidden>
+    <div class="pageh"><a href="#" aria-label="뒤로">‹</a><h2>배번표 만들기</h2></div>
+    <div class="filters">
+      <select id="bSc" aria-label="학교"></select>
+      <select id="bTm" aria-label="소속"></select>
+      <select id="bLay" aria-label="한 장에 몇 개"><option value="2">A4 한 장에 2개</option><option value="1">A4 한 장에 1개</option><option value="4">A4 한 장에 4개</option></select>
+    </div>
+    <p class="hint" style="margin:0">맨 위 띠에는 상장 설정의 대회명이 들어가요. 남자는 파란 띠, 여자는 분홍 띠예요. 점선을 따라 자르고 네 귀퉁이 동그라미에 옷핀을 꽂으면 돼요.</p>
+    <div class="pdfbar"><button class="primary" id="mkBib" type="button">PDF 만들기</button><button id="saveBib" type="button" hidden>PDF 저장</button><span class="hint" id="bibMsg" aria-live="polite"></span></div>
+    <div class="sect" style="margin-top:0">미리보기 (첫 장)</div>
+    <div id="bibPrev" class="bprev"></div>
+  </section>
+
+  <!-- 상장 -->
+  <style>
+  .two2{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+  .prevbox{position:relative;overflow:hidden;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,.12);background:#fff;max-width:420px}
+  .prevbox>.cert{position:absolute;left:0;top:0;transform-origin:0 0}
+  .cert{width:794px;height:1123px;background:#fff;color:#1b1b1b;font-family:"Nanum Myeongjo",serif;padding:38px;box-sizing:border-box}
+  .cert .cb{height:100%;border:3px solid #b08a3e;padding:9px;box-sizing:border-box}
+  .cert .ci{height:100%;border:1px solid #b08a3e;box-sizing:border-box;padding:56px 70px 60px;display:flex;flex-direction:column;position:relative}
+  .cert .cno{font-size:17px;color:#555}
+  .cert .ctt{font-size:84px;font-weight:800;text-align:center;letter-spacing:.5em;margin:44px 0 6px;padding-left:.5em}
+  .cert .caw{font-size:40px;font-weight:800;text-align:center;letter-spacing:.3em;color:#8a6a24;margin-bottom:46px;padding-left:.3em}
+  .cert table{border-collapse:collapse;font-size:24px;margin:0 auto 40px;min-width:440px}
+  .cert th{width:120px;text-align:left;font-weight:700;letter-spacing:.3em;padding:7px 0;color:#333;border:0;font-size:22px}
+  .cert td{padding:7px 0;font-weight:700;border:0}
+  .cert .cbody{font-size:26px;line-height:2;text-align:left;word-break:keep-all;margin:0}
+  .cert .cdate{font-size:24px;text-align:center;margin-top:auto;margin-bottom:34px;letter-spacing:.08em}
+  .cert .corg{font-size:34px;font-weight:800;text-align:center;letter-spacing:.15em}
+  .pdfbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+  .pdfbar .primary{width:auto;padding:0 24px}
+  </style>
+  <section id="v-certs" hidden>
+    <div class="pageh"><a href="#" aria-label="뒤로">‹</a><h2>상장 만들기</h2></div>
+    <form class="card" id="certForm" style="margin-bottom:16px">
+      <div class="field" style="margin-bottom:12px"><label class="l" for="cTitle">대회명</label><input id="cTitle" placeholder="예: 제1회 행복초 줄넘기 대회" maxlength="60"></div>
+      <div class="two2">
+        <div><label class="l" for="cDate">날짜</label><input id="cDate" placeholder="예: 2026년 12월 27일" maxlength="30"></div>
+        <div><label class="l" for="cOrg">주최 (상장 맨 아래 이름)</label><input id="cOrg" placeholder="예: 행복초등학교장" maxlength="40"></div>
+      </div>
+      <button type="submit" style="margin-top:14px">설정 저장</button> <span class="hint" id="certSaved"></span>
+    </form>
+    <div class="filters">
+      <select id="cEv" aria-label="종목"><option value="">전체 종목</option><option value="double">이중뛰기</option><option value="long">오래뛰기</option><option value="rps">긴줄손가위바위보</option></select>
+      <select id="cSc" aria-label="학교"></select>
+      <select id="cTm" aria-label="소속"></select>
+    </div>
+    <p class="hint" style="margin:0">이중뛰기·오래뛰기는 참가자마다 가장 좋은 기록 하나로 메달을 정해요. 토너먼트는 우승·준우승·3위 팀이 들어가요.</p>
+    <div class="pdfbar"><button class="primary" id="mkPdf" type="button">PDF 만들기</button><button id="savePdf" type="button" hidden>PDF 저장</button><span class="hint" id="pdfMsg" aria-live="polite"></span></div>
+    <div class="card" style="padding:4px 16px;margin-bottom:20px"><table class="stack" id="cTable"></table></div>
+    <div class="sect" style="margin-top:0">미리보기 (첫 장)</div>
+    <div id="certPrev" class="prevbox"></div>
+  </section>
+
+  <!-- 관리자 이름 (소유자 전용) -->
+  <section id="v-admin" hidden>
+    <div class="pageh"><a href="#" aria-label="뒤로">‹</a><h2>관리자 등록</h2></div>
+    <div class="card">
+      <div id="adminList"></div>
+      <form class="add" id="adminForm"><input id="adminNameIn" maxlength="20" placeholder="관리자 이름 (예: 김민수)" autocomplete="off" aria-label="새 관리자 이름"><button>추가</button></form>
+      <div id="adminMsg" aria-live="polite"></div>
+    </div>
+    <p class="hint">첫 화면에서 등록된 이름을 그대로 입력한 사람에게 관리자 메뉴가 보여요. 이 목록은 사용자님 계정에서만 바꿀 수 있어요.</p>
+  </section>
+
+  <!-- 기록 종합 -->
+  <style>
+  .filters{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin-bottom:14px}
+  .stats{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}
+  .stat{background:var(--soft);border-radius:16px;padding:12px 14px;font-size:13px;color:var(--mute)}
+  .stat b{display:block;font-size:28px;line-height:1.15;color:var(--ink)}
+  .stat.g b{color:var(--gold)}.stat.s b{color:var(--silver)}.stat.b b{color:var(--bronze)}
+  .tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+  .res td .del{min-height:34px;font-size:13px}
+  </style>
+  <section id="v-results" hidden>
+    <div class="pageh"><a href="#" aria-label="뒤로">‹</a><h2>기록 종합</h2></div>
+    <div class="filters">
+      <select id="fEv" aria-label="종목"><option value="">전체 종목</option><option value="double">이중뛰기</option><option value="long">오래뛰기</option><option value="marathon">8자 마라톤</option></select>
+      <select id="fDv" aria-label="참여부"></select>
+      <select id="fMd" aria-label="메달"><option value="">전체 메달</option><option value="g">금</option><option value="s">은</option><option value="b">동</option><option value="n">메달 없음</option></select>
+      <input id="fBib" placeholder="참가번호 검색" inputmode="numeric" aria-label="참가번호 검색">
+    </div>
+    <div class="stats">
+      <div class="stat"><span>기록</span><b id="sAll">0</b></div>
+      <div class="stat g"><span>금</span><b id="sG">0</b></div>
+      <div class="stat s"><span>은</span><b id="sS">0</b></div>
+      <div class="stat b"><span>동</span><b id="sB">0</b></div>
+    </div>
+    <div class="tools"><button id="copyCsv">엑셀용으로 복사</button><span class="hint" id="copyMsg"></span></div>
+    <div class="card" style="padding:4px 16px"><table class="stack res" id="resTable"></table></div>
+  </section>
+</main>
+<div id="certStage" aria-hidden="true" style="position:absolute;left:-12000px;top:0"></div>
+
+<script type="module" src="fb.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const recTxt=r=>r.value==null||r.value===''?'':`${r.value}${EV[r.event]?.unit||''}`;
+const EV={double:{name:'이중뛰기',unit:'개',label:'개수'},long:{name:'오래뛰기',unit:'초',label:'시간'},marathon:{name:'8자 마라톤',unit:'개',label:'개수',team:true},eight:{name:'8자줄넘기'},rps:{name:'긴줄손가위바위보'}};
+const MD={g:'금',s:'은',b:'동',n:'없음'};
+const S={name:'',role:'',owner:false,adminNames:[],me:null,db:null,divs:[],medals:{},recs:[],br:{},matches:{},selEv:ls.get('selEv2')||'double',selDv:ls.get('selDv')||'',recsLoaded:false,view:''};
+const views=['login','home','input','tour','divisions','medals','teams','results','admin','people','certs','bibs'];
+const adminViews=['divisions','medals','teams','results','people','certs','bibs'];
+const isAdmin=()=>S.role==='admin';
+const fmtTime=t=>{const d=new Date(t);return isNaN(d)?'':`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+const banner=msg=>{const b=$('banner');b.hidden=!msg;b.textContent=msg||''};
+const sorted=a=>[...a].sort((x,y)=>(x.order||0)-(y.order||0));
+const dvName=id=>S.divs.find(x=>x.id===id)?.name;
+const medalOf=(ev,dv,v,man)=>{if(ev==='long')return ['g','s','b'].includes(man)?man:null;const m=S.medals[ev+'__'+dv];if(!m)return null;const n=Number(v);if(m.gold!=null&&n>=m.gold)return 'g';if(m.silver!=null&&n>=m.silver)return 's';if(m.bronze!=null&&n>=m.bronze)return 'b';return (m.gold??m.silver??m.bronze)==null?null:'n'};
+const mdTag=k=>k?`<span class="md ${k}">${MD[k]}</span>`:'<span class="hint">기준 없음</span>';
+const inEdit=box=>{const a=document.activeElement;return a&&/INPUT|TEXTAREA/.test(a.tagName)&&box.contains(a)};
+let pend=false;document.addEventListener('focusout',()=>{if(pend){pend=false;setTimeout(render,0)}});
+
+function route(){
+  let v=location.hash.slice(1)||'home',tour=null;
+  if(v==='t-rps'){tour='rps';v='tour'}
+  if(v.startsWith('in-')&&EV[v.slice(3)]?.unit){S.selEv=v.slice(3);v='input'}else if(v==='input')v='home';
+  const evOf=v==='input'?S.selEv:v==='tour'?tour:null;
+  if(evOf&&!isAdmin()&&S.liveLoaded&&S.live!==evOf){v='home';if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch{}}
+  if(!S.name)v='login';
+  if(!views.includes(v))v='home';
+  if(adminViews.includes(v)&&!isAdmin())v='home';
+  if(v==='admin'&&!S.owner)v='home';
+  S.view=v;S.tour=tour;
+  views.forEach(x=>$('v-'+x).hidden=x!==v);
+  $('who').hidden=!S.name;$('whoName').textContent=S.name;$('whoRole').hidden=!isAdmin();
+  $('adminMenu').hidden=!isAdmin();renderLive();$('hello').textContent=S.name?`${S.name} 심판님, 무엇을 할까요?`:'';
+  render();window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const n=$('nameIn').value.trim(),pin=$('pinIn').value.trim(),m=$('loginMsg'),b=$('loginBtn');if(!n||!pin)return;
+  if(!window.FB){m.innerHTML='<div class="msg no">아직 연결 중이에요. 잠시 후 다시 눌러 주세요.</div>';return}
+  b.disabled=true;b.textContent='확인 중…';
+  try{const role=await FB.login(n,pin);if(!role){m.innerHTML='<div class="msg no">PIN이 맞지 않아요.</div>';return}
+    S.name=n;S.role=role;S.me={id:FB.uid(),email:''};ls.set('judgeName',n);$('pinIn').value='';m.innerHTML='';startDb();location.hash='';route()}
+  catch{m.innerHTML='<div class="msg no">연결하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.</div>'}
+  finally{b.disabled=false;b.textContent='시작하기'}});
+$('rename').addEventListener('click',async()=>{try{await FB.logout()}catch{}location.hash='';location.reload()});
+$('nameIn').value=ls.get('judgeName')||'';
+
+function render(){
+  renderInput();
+  if(S.view==='tour')renderTour();
+  if(isAdmin()){renderDivs();renderMedals();renderTeams();renderResults();renderPeople();renderCerts();renderBibs()}
+  showWho();
+  if(S.owner)renderAdmins();
+}
+
+/* ---------- 진행 종목 ---------- */
+S.live='';S.liveLoaded=false;
+function renderLive(){
+  const adm=isAdmin();$('liveBox').hidden=!adm;
+  for(const b of $('liveBtns').children)b.setAttribute('aria-pressed',b.dataset.v===S.live);
+  for(const a of document.querySelectorAll('#evMenu a[data-live]')){
+    const on=a.dataset.live===S.live;a.classList.toggle('on',on);a.classList.toggle('off',!adm&&S.liveLoaded&&!on);
+    a.querySelector('.now')?.remove();if(on)a.insertAdjacentHTML('beforeend','<span class="now">진행 중</span>');
+  }
+  const n=$('liveNote');n.hidden=adm||!S.liveLoaded;n.textContent=S.live?`지금은 ${EV[S.live]?.name} 진행 중이에요.`:'아직 진행 중인 종목이 없어요. 관리자가 종목을 열면 들어갈 수 있어요.';
+}
+$('liveBtns').addEventListener('click',async e=>{const b=e.target.closest('[data-v]');if(!b||!S.db)return;
+  try{await S.db.doc('state/live').set({event:b.dataset.v,by:S.name,at:Date.now()})}catch{banner('진행 종목을 바꾸지 못했어요.')}});
+
+/* ---------- 기록 입력 ---------- */
+function renderInput(){
+  $('inTitle').textContent=EV[S.selEv]?.name||'기록 입력';$('mineT').textContent=`내가 입력한 ${EV[S.selEv]?.name||''} 기록`;
+  if(!EV[S.selEv]?.unit)S.selEv='double';
+  $('cntLabel').textContent=EV[S.selEv].label;
+  const isT=!!EV[S.selEv].team;$('teamField').hidden=!isT;$('bibField').hidden=isT;$('mdField').hidden=S.selEv!=='long';$('cntField').hidden=S.selEv==='long';
+  for(const b of $('mdSeg').children)b.setAttribute('aria-pressed',b.dataset.md===S.selMd);
+  const ts=$('teamSel'),tv=ts.value,tl=rosterTeams();
+  ts.innerHTML='<option value="">팀 선택</option>'+tl.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');ts.value=tl.includes(tv)?tv:'';
+  const m=S.recs.filter(r=>r.event===S.selEv&&(S.me?.id?r.judgeId===S.me.id:r.judgeName===S.name)).slice(0,15);
+  $('mine').innerHTML=m.length?m.map(r=>`<li><span>${EV[r.event].team?`<b>${esc(r.team)}</b> · ${esc(EV[r.event].name)}`:`<b>${esc(r.bib)}번${S.people[r.bib]?' '+esc(S.people[r.bib].name):''}</b> · ${esc(EV[r.event]?.name)} · ${esc(dvName(r.divId)||r.divName)}`}</span><span><b>${esc(recTxt(r)||'—')}</b> ${EV[r.event].team?'':mdTag(medalOf(r.event,r.divId,r.value,r.medal))} <span class="hint">${esc(fmtTime(r.at))}</span></span></li>`).join(''):`<li class="hint">${S.recsLoaded?'아직 입력한 기록이 없어요.':'불러오는 중…'}</li>`;
+}
+function rosterTeams(){return [...new Set(S.peopleList.map(p=>p.team).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko'))}
+S.selMd='';
+$('mdSeg').addEventListener('click',e=>{const b=e.target.closest('[data-md]');if(!b)return;S.selMd=b.dataset.md;$('mdSeg').classList.remove('need');renderInput()});
+$('teamSel').addEventListener('change',()=>$('teamSel').classList.remove('need'));
+const digits=el=>el.addEventListener('input',()=>{const v=el.value.replace(/\D/g,'');if(v!==el.value)el.value=v});
+digits($('bib'));digits($('cnt'));
+['bib','cnt'].forEach(i=>$(i).addEventListener('input',()=>$(i).classList.remove('need')));
+const bump=d=>{$('cnt').value=Math.max(0,(parseInt($('cnt').value)||0)+d);$('cnt').dispatchEvent(new Event('input',{bubbles:true}))};
+$('minus').addEventListener('click',()=>bump(-1));$('plus').addEventListener('click',()=>bump(1));
+let saving=false;
+$('recForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(saving)return;
+  const msg=$('saveMsg'),bib=$('bib').value.trim(),val=$('cnt').value.trim();
+  if(EV[S.selEv].team){
+    const team=$('teamSel').value;$('teamSel').classList.toggle('need',!team);$('cnt').classList.toggle('need',val==='');
+    if(!team||val===''){msg.innerHTML=`<div class="msg no">${!team?'팀을 선택':'개수를 입력'}해 주세요.</div>`;return}
+    if(!S.db){msg.innerHTML='<div class="msg no">저장할 수 없어요. Claude에 로그인하고 관리자에게 받은 초대를 수락했는지 확인해 주세요.</div>';return}
+    saving=true;$('saveBtn').disabled=true;$('saveBtn').textContent='저장 중…';
+    try{await S.db.collection('records').add({bib:'',team,event:S.selEv,divId:'',divName:'',value:Number(val),judgeName:S.name,judgeEmail:S.me?.email||'',judgeId:S.me?.id||'',at:Date.now()});
+      msg.innerHTML=`<div class="msg ok">✓ 저장됨 · ${esc(team)} ${esc(EV[S.selEv].name)} ${esc(val)}${EV[S.selEv].unit}</div>`;$('cnt').value='';$('teamSel').value=''}
+    catch(err){msg.innerHTML=`<div class="msg no">${err?.code==='invalid_argument'?'저장 권한이 없어요. 관리자에게 편집자(Editor)로 초대해 달라고 요청해 주세요.':'저장하지 못했어요. 잠시 후 다시 눌러 주세요.'}</div>`}
+    finally{saving=false;$('saveBtn').disabled=false;$('saveBtn').textContent='저장'}
+    return;
+  }
+  const needMd=S.selEv==='long'&&!S.selMd;
+  const noVal=S.selEv!=='long'&&val==='';
+  const miss=[!bib&&'참가번호',noVal&&EV[S.selEv].label,needMd&&'메달'].filter(Boolean);
+  $('bib').classList.toggle('need',!bib);$('cnt').classList.toggle('need',noVal);$('mdSeg').classList.toggle('need',needMd);
+  if(miss.length){msg.innerHTML=`<div class="msg no">${esc(miss.join(', '))}을(를) ${miss.length===1&&needMd?'선택':'입력'}해 주세요.</div>`;return}
+  const pp=S.people[bib];
+  if(!pp){$('bib').classList.add('need');msg.innerHTML=`<div class="msg no">${esc(bib)}번은 참가자 명단에 없는 번호예요. 배번표를 다시 확인해 주세요.</div>`;return}
+  const dv=divOfGrade(pp.grade);
+  if(!dv){msg.innerHTML=`<div class="msg no">${esc(pp.name)}(${esc(GL(pp.grade))})의 참여부가 정해지지 않았어요. 관리자에게 알려주세요.</div>`;return}
+  if(!S.db){msg.innerHTML='<div class="msg no">저장할 수 없어요. Claude에 로그인하고 관리자에게 받은 초대를 수락했는지 확인해 주세요.</div>';return}
+  saving=true;$('saveBtn').disabled=true;$('saveBtn').textContent='저장 중…';
+  const rec={bib,event:S.selEv,divId:dv.id,divName:dv.name,...(S.selEv==='long'?{value:null,medal:S.selMd}:{value:Number(val)}),judgeName:S.name,judgeEmail:S.me?.email||'',judgeId:S.me?.id||'',at:Date.now()};
+  try{
+    await S.db.collection('records').add(rec);
+    const md=medalOf(rec.event,rec.divId,rec.value,rec.medal);
+    msg.innerHTML=`<div class="msg ok">✓ 저장됨 · ${esc(bib)}번${S.people[bib]?' '+esc(S.people[bib].name):''} ${esc(EV[rec.event].name)} ${esc(recTxt(rec))} ${md&&md!=='n'?mdTag(md):''}</div>`;
+    $('bib').value='';$('cnt').value='';S.selMd='';renderInput();$('bib').focus();showWho();
+  }catch(err){msg.innerHTML=`<div class="msg no">${err?.code==='invalid_argument'?'저장 권한이 없어요. 관리자에게 편집자(Editor)로 초대해 달라고 요청해 주세요.':'저장하지 못했어요. 잠시 후 다시 눌러 주세요.'}</div>`}
+  finally{saving=false;$('saveBtn').disabled=false;$('saveBtn').textContent='저장'}
+});
+
+/* ---------- 토너먼트 ---------- */
+function bracket(ev){
+  const b=S.br[ev];if(!b||!Array.isArray(b.teams)||b.teams.length<2)return null;
+  const rounds=[];let ent=[...b.teams],r=1;
+  while(ent.length>1&&r<20){
+    const ms=[],next=[];
+    for(let i=0;i<ent.length;i+=2){
+      const a=ent[i],c=ent[i+1],idx=i/2;
+      if(i+1>=ent.length){ms.push({r,idx,a,b:null,bye:true,winner:a});next.push(a);continue}
+      const id=`${ev}__${b.gen}__r${r}m${idx}`,d=S.matches[id];
+      const w=a&&c&&d&&(d.winner===a||d.winner===c)?d.winner:null;
+      ms.push({r,idx,id,a,b:c,winner:w,doc:w?d:null});next.push(w);
+    }
+    rounds.push(ms);ent=next;r++;
+  }
+  const res={rounds,champ:ent.length===1?ent[0]:null};
+  const fin=rounds[rounds.length-1]?.[0];
+  if(fin&&fin.winner&&!fin.bye){res.second=fin.winner===fin.a?fin.b:fin.a}
+  const semi=rounds[rounds.length-2];
+  if(semi&&res.champ)res.third=semi.filter(m=>!m.bye&&m.winner).map(m=>m.winner===m.a?m.b:m.a);
+  return res;
+}
+const roundName=(i,n,m)=>i===n-1?'결승':i===n-2?'준결승':`${m*2}강`;
+function renderTour(){
+  const ev=S.tour;$('tourTitle').textContent=EV[ev].name+' 토너먼트';
+  const br=$('bracket');
+  const B=bracket(ev);
+  if(!B){$('podium').innerHTML='';br.innerHTML=`<p class="hint">아직 대진표가 없어요.${isAdmin()?' 관리자 메뉴의 "토너먼트 팀 입력"에서 만들어 주세요.':' 관리자에게 알려주세요.'}</p>`;return}
+  $('podium').innerHTML=B.champ?`<div><span class="md g">우승</span><b>${esc(B.champ)}</b></div>${B.second?`<div><span class="md s">준우승</span><b>${esc(B.second)}</b></div>`:''}${B.third?.length?`<div><span class="md b">3위</span><b>${B.third.map(esc).join(', ')}</b></div>`:''}`:'';
+  const sl=br.scrollLeft;
+  const W=196,G=40,H=120,BH=58,VG=14,TOP=30,R=B.rounds.length;
+  const cy=[];
+  B.rounds.forEach((ms,ri)=>{cy[ri]=ms.map((m,k)=>{if(!ri)return TOP+k*(H+VG)+H/2;const a=cy[ri-1][2*k],c=cy[ri-1][2*k+1];return c==null?a:(a+c)/2})});
+  const x=ri=>ri*(W+G),hgt=TOP+B.rounds[0].length*(H+VG);
+  const fy=cy[R-1][0];
+  let paths='';
+  B.rounds.forEach((ms,ri)=>{if(!ri)return;ms.forEach((m,k)=>{[2*k,2*k+1].forEach(f=>{const fm=B.rounds[ri-1][f];if(!fm)return;const x1=x(ri-1)+W,y1=cy[ri-1][f],x2=x(ri),y2=cy[ri][k],mx=x1+G/2;paths+=`<path class="${fm.winner?'on':''}" d="M${x1} ${y1}H${mx}V${y2}H${x2}"/>`})})});
+  paths+=`<path class="${B.champ?'on':''}" d="M${x(R-1)+W} ${fy}H${x(R)}"/>`;
+  const card=(m,ri,k)=>{
+    const c=cy[ri][k],pos=h=>`style="left:${x(ri)}px;top:${c-h/2}px;width:${W}px;height:${h}px"`;
+    if(m.bye)return `<div class="match" ${pos(BH)}><button disabled class="${m.a?'win':'tbd'}"><span>${esc(m.a||'대기 중')}</span><small>부전승</small></button></div>`;
+    const ready=m.a&&m.b&&!m.winner;
+    const btn=t=>t?`<button type="button" data-m="${esc(m.id)}" data-t="${esc(t)}" data-r="${m.r}" data-i="${m.idx}" class="${m.winner?(m.winner===t?'win':'lose'):''}" ${ready?'':'disabled'}><span>${esc(t)}</span>${m.winner===t?'<small>승</small>':''}</button>`:'<button disabled class="tbd"><span>대기 중</span></button>';
+    return `<div class="match" ${pos(H)}>${btn(m.a)}${btn(m.b)}<div class="by">${m.winner?`<span>${esc(m.doc?.judgeName||'')} · ${esc(fmtTime(m.doc?.at))}</span>${isAdmin()?`<button type="button" class="undo" data-m="${esc(m.id)}">취소</button>`:''}`:''}</div></div>`};
+  br.innerHTML=`<div class="bwrap" style="width:${x(R)+W}px;height:${hgt}px"><svg width="${x(R)+W}" height="${hgt}">${paths}</svg>${B.rounds.map((ms,ri)=>`<div class="rh" style="left:${x(ri)}px">${roundName(ri,R,ms.length)}</div>${ms.map((m,k)=>card(m,ri,k)).join('')}`).join('')}<div class="rh" style="left:${x(R)}px">우승</div><div class="match champ" style="left:${x(R)}px;top:${fy-36}px;width:${W}px;height:72px"><small>우승</small><b>${esc(B.champ||'?')}</b></div></div>`;
+  br.scrollLeft=sl;
+}
+$('bracket').addEventListener('click',async e=>{
+  const u=e.target.closest('.undo');
+  if(u){if(!u.dataset.armed){u.dataset.armed=1;u.textContent='정말 취소?';setTimeout(()=>{if(u.isConnected){delete u.dataset.armed;u.textContent='취소'}},3000);return}
+    try{await S.db.doc('matches/'+u.dataset.m).delete()}catch{banner('취소하지 못했어요.')}return}
+  const b=e.target.closest('button[data-t]');if(!b||b.disabled)return;
+  if(!b.classList.contains('armed')){document.querySelectorAll('#bracket .armed').forEach(x=>{x.classList.remove('armed');x.querySelector('small')?.remove()});b.classList.add('armed');b.insertAdjacentHTML('beforeend','<small>한 번 더 누르면 승리</small>');return}
+  if(!S.db){banner('저장하려면 Claude에 로그인하고 초대를 수락해야 해요.');return}
+  b.disabled=true;
+  try{await S.db.doc('matches/'+b.dataset.m).set({event:S.tour,gen:S.br[S.tour].gen,round:Number(b.dataset.r),idx:Number(b.dataset.i),winner:b.dataset.t,judgeName:S.name,judgeEmail:S.me?.email||'',judgeId:S.me?.id||'',at:Date.now()})}
+  catch(err){b.disabled=false;banner(err?.code==='invalid_argument'?'저장 권한이 없어요. 관리자에게 편집자(Editor)로 초대해 달라고 요청해 주세요.':'저장하지 못했어요. 다시 눌러 주세요.')}
+});
+
+/* ---------- 참여부 ---------- */
+function renderDivs(){
+  $('seedBtn').hidden=!(S.divsLoaded&&!S.divs.length);
+  const box=$('dvList');if(inEdit(box)){pend=true;return}
+  const l=sorted(S.divs);
+  const G=[0,1,2,3,4,5,6,7,8,9];
+  box.innerHTML=l.length?l.map(x=>{const gs=Array.isArray(x.grades)?x.grades:[];return `<div class="dvblock"><div class="row"><input value="${esc(x.name)}" data-id="${esc(x.id)}" aria-label="참여부 이름" maxlength="30"><button class="del" type="button" data-id="${esc(x.id)}">삭제</button></div><div class="gchips">${G.map(g=>`<button type="button" data-g="${g}" data-id="${esc(x.id)}" aria-pressed="${gs.includes(g)}">${GL(g)}</button>`).join('')}</div></div>`}).join(''):'<p class="hint" style="margin:0">아직 참여부가 없어요.</p>';
+  const none=G.filter(g=>!divOfGrade(g)),multi=G.filter(g=>l.filter(d=>(d.grades||[]).includes(g)).length>1);
+  $('dvInfo').textContent=l.length?[none.length?`참여부가 없는 학년: ${none.map(GL).join(', ')}`:'모든 학년에 참여부가 정해졌어요.',multi.length?`두 참여부에 겹친 학년: ${multi.map(GL).join(', ')} (위쪽 참여부로 들어가요)`:''].filter(Boolean).join(' · '):'';
+}
+$('dvAdd').addEventListener('submit',async e=>{e.preventDefault();const n=$('dvNew').value.trim();if(!n||!S.db)return;try{await S.db.collection('divisions').add({name:n,order:Date.now()});$('dvNew').value=''}catch{banner('추가하지 못했어요.')}});
+$('dvList').addEventListener('click',async e=>{const b=e.target.closest('[data-g]');if(!b||!S.db)return;const d=S.divs.find(x=>x.id===b.dataset.id);if(!d)return;const g=+b.dataset.g,gs=new Set(Array.isArray(d.grades)?d.grades:[]);gs.has(g)?gs.delete(g):gs.add(g);b.setAttribute('aria-pressed',gs.has(g));try{await S.db.doc('divisions/'+d.id).update({grades:[...gs].sort((a,c)=>a-c)})}catch{banner('저장하지 못했어요.')}});
+$('dvList').addEventListener('change',async e=>{const t=e.target;const n=t.value.trim();if(!n||!S.db)return;try{await S.db.doc('divisions/'+t.dataset.id).update({name:n})}catch{banner('이름을 바꾸지 못했어요.')}});
+$('dvList').addEventListener('click',async e=>{const b=e.target.closest('.del');if(!b)return;
+  if(!b.dataset.armed){b.dataset.armed=1;b.textContent='정말 삭제?';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='삭제'}},3000);return}
+  try{await S.db.doc('divisions/'+b.dataset.id).delete();for(const ev of ['double','long'])if(S.medals[ev+'__'+b.dataset.id])await S.db.doc(`medals/${ev}__${b.dataset.id}`).delete()}catch{banner('삭제하지 못했어요.')}});
+
+$('seedBtn').addEventListener('click',async()=>{const b=$('seedBtn');if(!S.db)return;b.disabled=true;b.textContent='불러오는 중…';
+  try{const seed=await (await fetch('seed.json',{cache:'no-store'})).json();
+    for(const d of seed.divisions)await S.db.doc('divisions/'+d.id).set({name:d.name,order:d.order,grades:d.grades});
+    for(const m of seed.medals)await S.db.doc('medals/'+m.id).set(m.data);
+    b.hidden=true}catch{b.textContent='불러오지 못했어요. 다시 눌러 주세요.'}finally{b.disabled=false}});
+
+/* ---------- 메달 기준 ---------- */
+function renderMedals(){
+  for(const [ev,id] of [['double','mtDouble']]){
+    const t=$(id);if(inEdit(t)){pend=true;continue}
+    const dv=sorted(S.divs);
+    if(!dv.length){t.innerHTML='<tr><td class="hint">먼저 "참여부 관리"에서 참여부를 추가하세요.</td></tr>';continue}
+    t.innerHTML=`<thead><tr><th>참여부</th><th><span class="md g">금</span></th><th><span class="md s">은</span></th><th><span class="md b">동</span></th></tr></thead><tbody>${dv.map(d=>{const m=S.medals[ev+'__'+d.id]||{};return `<tr data-ev="${ev}" data-dv="${esc(d.id)}"><td><b>${esc(d.name)}</b></td>${['gold','silver','bronze'].map(k=>`<td><input inputmode="numeric" data-k="${k}" value="${m[k]??''}" placeholder="—" aria-label="${esc(d.name)} ${k==='gold'?'금':k==='silver'?'은':'동'}"></td>`).join('')}</tr>`}).join('')}</tbody>`;
+  }
+}
+for(const id of ['mtDouble'])$(id).addEventListener('change',async e=>{
+  const tr=e.target.closest('tr');if(!tr||!S.db)return;
+  const o={event:tr.dataset.ev,divId:tr.dataset.dv};
+  tr.querySelectorAll('input').forEach(i=>{i.value=i.value.replace(/\D/g,'');o[i.dataset.k]=i.value===''?null:Number(i.value)});
+  try{await S.db.doc(`medals/${o.event}__${o.divId}`).set(o)}catch{banner('메달 기준을 저장하지 못했어요.')}
+});
+
+/* ---------- 팀 입력 ---------- */
+let tSel=null;
+function tOptions(){const cnt={};S.peopleList.forEach(p=>{if(p.team)cnt[p.team]=(cnt[p.team]||0)+1});
+  const names=rosterTeams();(S.br.rps?.teams||[]).forEach(t=>{if(!names.includes(t))names.push(t)});return names.map(n=>({n,c:cnt[n]||0}))}
+function renderTeams(){
+  const b=S.br.rps;if(!tSel)tSel=new Set(b?.teams||[]);
+  const o=tOptions();
+  $('tList').innerHTML=o.length?o.map(x=>`<button type="button" data-t="${esc(x.n)}" aria-pressed="${tSel.has(x.n)}"><span>${esc(x.n)}</span><small>${x.c?x.c+'명':'명단 밖'}</small></button>`).join(''):'<p class="hint" style="margin:0">참가자 명단에 단체명이 없어요. 먼저 "참가자 명단"에서 엑셀을 올려 주세요.</p>';
+  const n=Object.values(S.matches).filter(m=>m.event==='rps'&&m.gen===b?.gen).length;
+  $('infoRps').textContent=`${tSel.size}팀 선택됨`+(b?.teams?.length?` · 현재 대진표 ${b.teams.length}팀, 기록된 경기 ${n}개`:'');
+}
+$('tList').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;tSel.has(t)?tSel.delete(t):tSel.add(t);renderTeams()});
+$('tAll').addEventListener('click',()=>{tSel=new Set(tOptions().map(x=>x.n));renderTeams()});
+$('tNone').addEventListener('click',()=>{tSel=new Set();renderTeams()});
+document.querySelectorAll('.gen').forEach(btn=>btn.addEventListener('click',async()=>{
+  const ev='rps',teams=tOptions().map(x=>x.n).filter(n=>tSel.has(n));
+  if(teams.length<2){$('infoRps').textContent='2팀 이상 켜 주세요.';return}
+  if(S.br[ev]?.teams?.length&&!btn.dataset.armed){btn.dataset.armed=1;btn.textContent='기존 대진표와 결과가 지워져요. 계속?';setTimeout(()=>{delete btn.dataset.armed;btn.textContent='대진표 만들기'},4000);return}
+  delete btn.dataset.armed;btn.textContent='대진표 만들기';
+  try{
+    await S.db.doc('brackets/'+ev).set({teams,gen:Date.now().toString(36),at:Date.now()});
+    for(const [id,m] of Object.entries(S.matches))if(m.event===ev)await S.db.doc('matches/'+id).delete().catch(()=>{});
+    location.hash='t-'+ev;
+  }catch{banner('대진표를 저장하지 못했어요.')}
+}));
+
+/* ---------- 기록 종합 ---------- */
+function fillSel(sel,list,all){const v=sel.value;sel.innerHTML=`<option value="">${all}</option>`+sorted(list).map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');sel.value=list.some(x=>x.id===v)?v:''}
+function filtered(){
+  const fe=$('fEv').value,fd=$('fDv').value,fm=$('fMd').value,fb=$('fBib').value.trim();
+  const mr=S.recs.filter(r=>EV[r.event]?.team).map(r=>Number(r.value)).sort((a,b)=>b-a);
+  return S.recs.filter(r=>EV[r.event]?.unit).map(r=>EV[r.event].team?{...r,md:null,rk:mr.indexOf(Number(r.value))+1}:{...r,md:medalOf(r.event,r.divId,r.value,r.medal)})
+    .filter(r=>!(fd&&EV[r.event].team)&&!(fm&&EV[r.event].team)).filter(r=>(!fe||r.event===fe)&&(!fd||r.divId===fd)&&(!fb||String(r.bib).includes(fb))&&(!fm||(r.md||'n')===fm));
+}
+const rowObj=r=>({참가번호:r.bib,이름:EV[r.event].team?r.team:S.people[r.bib]?.name||'',종목:EV[r.event].name,참여부:dvName(r.divId)||r.divName||'',기록:recTxt(r),메달:r.rk?`${r.rk}위`:r.md?MD[r.md]:'기준 없음',심판:r.judgeName,이메일:r.judgeEmail||'',시간:fmtTime(r.at)});
+function renderResults(){
+  fillSel($('fDv'),S.divs,'전체 참여부');
+  const rows=filtered(),c=k=>rows.filter(r=>r.md===k).length;
+  $('sAll').textContent=rows.length;$('sG').textContent=c('g');$('sS').textContent=c('s');$('sB').textContent=c('b');
+  $('resTable').innerHTML=`<thead><tr><th>참가번호</th><th>이름 · 팀</th><th>종목</th><th>참여부</th><th>기록</th><th>메달 · 순위</th><th>심판</th><th>이메일</th><th>시간</th><th></th></tr></thead><tbody>${rows.length?rows.map(r=>`<tr><td><b>${esc(r.bib||'—')}</b></td><td>${esc(EV[r.event].team?r.team:S.people[r.bib]?.name||'')}</td><td>${esc(EV[r.event].name)}</td><td>${esc(dvName(r.divId)||r.divName||'—')}</td><td><b>${esc(recTxt(r)||'—')}</b></td><td>${r.rk?`<b>${r.rk}위</b>`:mdTag(r.md)}</td><td>${esc(r.judgeName)}</td><td>${esc(r.judgeEmail||'—')}</td><td>${esc(fmtTime(r.at))}</td><td><button class="del" type="button" data-id="${esc(r.id)}">삭제</button></td></tr>`).join(''):`<tr><td colspan="10" class="hint">${S.recsLoaded?'조건에 맞는 기록이 없어요.':'불러오는 중…'}</td></tr>`}</tbody>`;
+}
+['fEv','fDv','fMd'].forEach(i=>$(i).addEventListener('change',renderResults));$('fBib').addEventListener('input',renderResults);
+$('resTable').addEventListener('click',async e=>{const b=e.target.closest('.del');if(!b)return;
+  if(!b.dataset.armed){b.dataset.armed=1;b.textContent='정말 삭제?';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='삭제'}},3000);return}
+  try{await S.db.doc('records/'+b.dataset.id).delete()}catch{banner('삭제하지 못했어요.')}});
+$('copyCsv').addEventListener('click',async()=>{
+  const q=v=>{v=String(v??'');return /[\t\n"]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const rows=filtered().map(rowObj),head=['참가번호','이름','종목','참여부','기록','메달','심판','이메일','시간'];
+  const txt=[head,...rows.map(o=>head.map(h=>o[h]))].map(a=>a.map(q).join('\t')).join('\n');
+  try{await navigator.clipboard.writeText(txt);$('copyMsg').textContent=`${rows.length}건 복사됨 · 엑셀에 붙여넣으세요`}catch{$('copyMsg').textContent='복사가 막혔어요. 표를 직접 선택해 복사해 주세요.'}
+});
+
+/* ---------- 참가자 명단 ---------- */
+S.people={};S.peopleList=[];S.cert={};
+const GL=g=>g===0?'유치부':g>=1&&g<=6?`초${g}`:g===7?'중등부':g===8?'고등부':g===9?'성인':'';
+const GLL=g=>g>=1&&g<=6?`${g}학년`:GL(g);
+const genderCode=v=>{const t=String(v??'').trim();if(/^(남|남자|남성|m|male|1)$/i.test(t))return 1;if(/^(여|여자|여성|f|female|2)$/i.test(t))return 2;if(/남/.test(t))return 1;if(/여/.test(t))return 2;return null};
+const gradeCode=v=>{const t=String(v??'').replace(/\s/g,'');if(!t)return null;
+  if(/유치|유아|^[4-7]세$/.test(t))return 0;if(/성인|일반|대학|어른|학부모|교사|^9$/.test(t))return 9;
+  if(/고/.test(t))return 8;if(/중/.test(t))return 7;const m=t.match(/[1-6]/);if(m&&(/초|학년/.test(t)||/^[1-6]$/.test(t)))return +m[0];if(t==='0')return 0;if(t==='7')return 7;if(t==='8')return 8;return null};
+const affOf=p=>p?[p.school,p.school&&p.grade>=1&&p.grade<=6?`${p.grade}학년`:(!p.school?GLL(p.grade):''),p.team].filter(Boolean).join(' · '):'';
+function showWho(){const el=$('bibWho');if(!el)return;const b=$('bib').value.trim();const p=S.people[b];
+  el.className='who2'+(b&&!p&&S.peopleList.length?' no':'');
+  const dv=p&&divOfGrade(p.grade);el.className='who2'+(b&&(!p||!dv)?' no':'');
+  el.textContent=!b?'':!p?'명단에 없는 번호예요':`${p.name} · ${[p.school,p.team].filter(Boolean).join(' · ')||GL(p.grade)} → ${dv?dv.name:'참여부 미지정'}`}
+function divOfGrade(g){return sorted(S.divs).find(d=>Array.isArray(d.grades)&&d.grades.includes(g))||null}
+$('bib').addEventListener('input',showWho);
+const libs={};
+const loadLib=src=>libs[src]||(libs[src]=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=src;sc.onload=res;sc.onerror=()=>{delete libs[src];rej(new Error('load'))};document.head.appendChild(sc)}));
+const XLSX_SRC='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+let plan=null;
+const keyOf=p=>[p.name,p.gender,p.grade,p.school||'',p.team||''].join('|');
+$('xlsIn').addEventListener('change',async e=>{
+  const f=e.target.files?.[0];e.target.value='';if(!f)return;
+  const box=$('upPrev');box.innerHTML='<p class="hint">파일 읽는 중…</p>';
+  try{
+    await loadLib(XLSX_SRC);
+    const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});
+    const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''});
+    if(!rows.length){box.innerHTML='<p class="msg no">빈 파일이에요.</p>';return}
+    const hs=Object.keys(rows[0]),find=re=>hs.find(h=>re.test(String(h).replace(/\s/g,'')));
+    const H={name:find(/이름|성명/),gender:find(/성별/),grade:find(/학년|구분|부문/),school:find(/학교/),team:find(/단체|소속|팀|클럽/)};
+    const lack=[!H.name&&'이름',!H.gender&&'성별',!H.grade&&'학년'].filter(Boolean);
+    if(lack.length){box.innerHTML=`<p class="msg no">엑셀 첫 줄에서 ${esc(lack.join(', '))} 열을 찾지 못했어요. 지금 첫 줄: ${esc(hs.join(', '))}</p>`;return}
+    const left={};S.peopleList.forEach(p=>{const k=keyOf(p);left[k]=(left[k]||0)+1});
+    const used={};S.peopleList.forEach(p=>{const g=String(p.bib).slice(0,2);used[g]=Math.max(used[g]||0,Number(String(p.bib).slice(2)))});
+    const add=[],errs=[];let dup=0;
+    rows.forEach((r,i)=>{
+      const name=String(r[H.name]??'').trim();if(!name&&!String(r[H.gender]??'').trim())return;
+      const gender=genderCode(r[H.gender]),grade=gradeCode(r[H.grade]),school=H.school?String(r[H.school]??'').trim():'',team=H.team?String(r[H.team]??'').trim():'';
+      const line=i+2;
+      if(!name){errs.push(`${line}행: 이름이 비어 있어요`);return}
+      if(gender==null){errs.push(`${line}행 ${name}: 성별 '${r[H.gender]}'을 알 수 없어요`);return}
+      if(grade==null){errs.push(`${line}행 ${name}: 학년 '${r[H.grade]}'을 알 수 없어요`);return}
+      const p={name,gender,grade,school,team},k=keyOf(p);
+      if(left[k]){left[k]--;dup++;return}
+      const g=`${gender}${grade}`,n=(used[g]||0)+1;
+      if(n>99){errs.push(`${line}행 ${name}: ${GL(grade)} ${gender===1?'남':'여'} 순번이 99를 넘었어요`);return}
+      used[g]=n;p.bib=g+String(n).padStart(2,'0');add.push(p);
+    });
+    plan=add;
+    box.innerHTML=`<div class="sum"><span>새로 추가 ${add.length}명</span>${dup?`<span>이미 있음 ${dup}명 (번호 유지)</span>`:''}${errs.length?`<span class="e">확인 필요 ${errs.length}건</span>`:''}</div>
+      ${errs.length?`<div class="msg no" style="font-weight:500;font-size:14px">${errs.slice(0,30).map(esc).join('<br>')}${errs.length>30?'<br>…':''}</div>`:''}
+      ${add.length?`<div class="scroll" style="margin:12px 0"><table><thead><tr><th>참가번호</th><th>이름</th><th>성별</th><th>학년</th><th>학교명</th><th>단체명</th></tr></thead><tbody>${add.slice(0,8).map(p=>`<tr><td><b>${p.bib}</b></td><td>${esc(p.name)}</td><td>${p.gender===1?'남':'여'}</td><td>${GL(p.grade)}</td><td>${esc(p.school)}</td><td>${esc(p.team)}</td></tr>`).join('')}</tbody></table>${add.length>8?`<p class="mini">… 외 ${add.length-8}명</p>`:''}</div>
+      <button class="primary" type="button" id="doUp">${add.length}명 명단에 저장</button>`:'<p class="hint">새로 추가할 사람이 없어요.</p>'}`;
+  }catch(err){box.innerHTML='<p class="msg no">파일을 읽지 못했어요. 엑셀(.xlsx) 파일인지 확인해 주세요.</p>'}
+});
+$('upPrev').addEventListener('click',async e=>{
+  const b=e.target.closest('#doUp');if(!b||!plan||!S.db)return;
+  b.disabled=true;const list=plan;plan=null;let done=0,fail=0;
+  const work=async p=>{try{await S.db.doc('people/'+p.bib).set({...p,at:Date.now()})}catch{fail++}done++;b.textContent=`저장 중… ${done}/${list.length}`};
+  for(let i=0;i<list.length;i+=4)await Promise.all(list.slice(i,i+4).map(work));
+  $('upPrev').innerHTML=`<div class="msg ${fail?'no':'ok'}">${fail?`${list.length-fail}명 저장, ${fail}명 실패 — 파일을 다시 올리면 빠진 사람만 추가돼요.`:`✓ ${list.length}명을 명단에 저장했어요.`}</div>`;
+});
+function renderPeople(){
+  const q=$('pq').value.trim().toLowerCase();
+  const l=S.peopleList.filter(p=>!q||[p.bib,p.name,p.school,p.team].join(' ').toLowerCase().includes(q));
+  const cnt={};S.peopleList.forEach(p=>{const k=GL(p.grade);cnt[k]=(cnt[k]||0)+1});
+  $('pInfo').textContent=S.peopleList.length?`총 ${S.peopleList.length}명 · `+Object.entries(cnt).map(([k,v])=>`${k} ${v}`).join(' · '):'아직 명단이 없어요.';
+  $('pTable').innerHTML=`<thead><tr><th>참가번호</th><th>이름</th><th>성별</th><th>학년</th><th>학교명</th><th>단체명</th><th></th></tr></thead><tbody>${l.slice(0,500).map(p=>`<tr><td><b>${esc(p.bib)}</b></td><td>${esc(p.name)}</td><td>${p.gender===1?'남':'여'}</td><td>${GL(p.grade)}</td><td>${esc(p.school)}</td><td>${esc(p.team)}</td><td><button class="del" type="button" data-bib="${esc(p.bib)}">삭제</button></td></tr>`).join('')}${l.length>500?`<tr><td colspan="7" class="hint">검색으로 좁혀 보세요 (${l.length}명 중 500명 표시)</td></tr>`:''}</tbody>`;
+}
+$('pq').addEventListener('input',renderPeople);
+$('pTable').addEventListener('click',async e=>{const b=e.target.closest('.del');if(!b)return;
+  if(!b.dataset.armed){b.dataset.armed=1;b.textContent='정말 삭제?';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='삭제'}},3000);return}
+  try{await S.db.doc('people/'+b.dataset.bib).delete()}catch{banner('삭제하지 못했어요.')}});
+$('pClear').addEventListener('click',async()=>{const b=$('pClear');if(!S.db||!S.peopleList.length)return;
+  if(!b.dataset.armed){b.dataset.armed=1;b.textContent='명단 전체 삭제?';setTimeout(()=>{delete b.dataset.armed;b.textContent='전체 삭제'},4000);return}
+  delete b.dataset.armed;b.disabled=true;const l=[...S.peopleList];let i=0;
+  for(const p of l){try{await S.db.doc('people/'+p.bib).delete()}catch{}b.textContent=`삭제 중… ${++i}/${l.length}`}
+  b.disabled=false;b.textContent='전체 삭제'});
+const saveFile=async(filename,data,msgEl)=>{
+  try{const blob=data instanceof Blob?data:new Blob([data]);const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);msgEl.textContent='✓ 저장했어요.';return true}
+  catch{msgEl.textContent='저장하지 못했어요. 다시 눌러 주세요.';return false}};
+$('pXlsx').addEventListener('click',async()=>{
+  try{await loadLib(XLSX_SRC)}catch{$('pInfo').textContent='엑셀 도구를 불러오지 못했어요.';return}
+  const aoa=[['참가번호','이름','성별','학년','학교명','단체명'],...S.peopleList.map(p=>[p.bib,p.name,p.gender===1?'남':'여',GL(p.grade),p.school,p.team])];
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(aoa),'참가자');
+  await saveFile('참가자명단.xlsx',new Uint8Array(XLSX.write(wb,{type:'array',bookType:'xlsx'})),$('pInfo'));
+});
+
+$('tplBtn').addEventListener('click',async()=>{
+  const msg=$('tplMsg');msg.textContent='양식 만드는 중…';
+  try{await loadLib('https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js')}catch{msg.textContent='엑셀 도구를 불러오지 못했어요.';return}
+  const GRADES=['유치부','초등부 1학년','초등부 2학년','초등부 3학년','초등부 4학년','초등부 5학년','초등부 6학년','중등부','고등부','성인부'];
+  const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('참가자',{views:[{state:'frozen',ySplit:1}]});
+  ws.columns=[{header:'이름',width:12},{header:'성별',width:8},{header:'학년',width:16},{header:'학교명',width:18},{header:'단체명',width:16}];
+  [['김민수','남','초등부 3학년','행복초등학교','줄넘기부'],['이서연','여','초등부 1학년','행복초등학교',''],['박지훈','남','중등부','희망중학교','점프클럽'],['최유나','여','유치부','','햇살유치원'],['정우성','남','성인부','','학부모회']].forEach(r=>ws.addRow(r));
+  const h=ws.getRow(1);h.font={bold:true,color:{argb:'FFFFFFFF'}};h.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF2F5BFF'}};h.alignment={horizontal:'center'};
+  for(let r=2;r<=1000;r++){
+    ws.getCell('B'+r).dataValidation={type:'list',allowBlank:true,formulae:['"남,여"'],showErrorMessage:true,errorTitle:'성별',error:'목록에서 남 또는 여를 골라 주세요.'};
+    ws.getCell('C'+r).dataValidation={type:'list',allowBlank:true,formulae:['"'+GRADES.join(',')+'"'],showErrorMessage:true,errorTitle:'학년',error:'목록에서 학년을 골라 주세요.'};
+  }
+  const g=wb.addWorksheet('작성 방법');g.getColumn(1).width=12;g.getColumn(2).width=72;
+  [['작성 방법'],[],['1.','"참가자" 시트의 예시 5줄을 지우고 한 줄에 한 명씩 적어 주세요. 첫 줄 제목은 지우지 마세요.'],['2.','성별·학년 칸을 누르면 오른쪽에 ▼ 목록이 나와요. 목록에서 골라 주세요.'],['3.','이름·성별·학년은 꼭 적고, 학교명·단체명은 비워도 돼요.'],[],['성별','남 / 여'],['학년',GRADES.join(' / ')],[],['참가번호','올리면 자동으로 붙어요: 성별(남1·여2) + 학년(유치0·초1~6·중7·고8·성인9) + 순번 2자리']].forEach(r=>g.addRow(r));
+  g.getCell('A1').font={bold:true,size:14};
+  const buf=await wb.xlsx.writeBuffer();
+  await saveFile('참가자_업로드_양식.xlsx',new Uint8Array(buf),msg);
+});
+
+/* ---------- 배번표 ---------- */
+function bibList(){const sc=$('bSc').value,tm=$('bTm').value;
+  return S.peopleList.filter(p=>(!sc||p.school===sc)&&(!tm||p.team===tm))}
+function bibPageHTML(list,n){
+  const k={1:1.45,2:1,4:.62}[n],title=S.cert.title||'줄넘기 대회';
+  return `<div class="bpage n${n}" style="--k:${k}">${list.map(p=>{const dv=divOfGrade(p.grade);return `<div class="bib"><div class="bt ${p.gender===2?'g2':''}">${esc(title)}</div><div class="bn">${esc(p.bib)}</div><div class="bname">${esc(p.name)}</div><div class="baff">${esc([p.school||p.team,dv?.name||GL(p.grade)].filter(Boolean).join(' · '))}</div><i class="pin a"></i><i class="pin b"></i><i class="pin c"></i><i class="pin d"></i></div>`}).join('')}</div>`}
+function renderBibs(){
+  fillVals($('bSc'),S.peopleList.map(p=>p.school),'전체 학교');fillVals($('bTm'),S.peopleList.map(p=>p.team),'전체 소속');
+  const l=bibList(),n=+$('bLay').value;
+  $('mkBib').textContent=l.length?`PDF 만들기 (${l.length}명 · ${Math.ceil(l.length/n)}장)`:'PDF 만들기';$('mkBib').disabled=!l.length;
+  if(S.view!=='bibs')return;
+  const box=$('bibPrev');
+  if(!l.length){box.innerHTML='<p class="hint" style="padding:16px">참가자가 없어요. 먼저 "참가자 명단"에서 엑셀을 올려 주세요.</p>';box.style.height='';return}
+  box.innerHTML=bibPageHTML(l.slice(0,n),n);const sc=(box.clientWidth||400)/794;box.firstElementChild.style.transform=`scale(${sc})`;box.style.height=1123*sc+'px';
+}
+['bSc','bTm','bLay'].forEach(i=>$(i).addEventListener('change',()=>{bibBlob=null;$('saveBib').hidden=true;renderBibs()}));
+addEventListener('resize',()=>{if(S.view==='bibs')renderBibs()});
+let bibBlob=null;
+$('mkBib').addEventListener('click',async()=>{
+  const l=bibList(),n=+$('bLay').value,msg=$('bibMsg'),btn=$('mkBib');if(!l.length)return;
+  btn.disabled=true;$('saveBib').hidden=true;bibBlob=null;msg.textContent='도구 불러오는 중…';
+  try{await Promise.all([loadLib('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),loadLib('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')])}
+  catch{msg.textContent='PDF 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.';btn.disabled=false;return}
+  try{await document.fonts.load('900 100px Pretendard');await document.fonts.ready}catch{}
+  const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait'}),stage=$('certStage'),pages=Math.ceil(l.length/n);
+  try{
+    for(let i=0;i<pages;i++){
+      msg.textContent=`만드는 중… ${i+1}/${pages}장`;
+      stage.innerHTML=bibPageHTML(l.slice(i*n,i*n+n),n);
+      const cv=await html2canvas(stage.firstElementChild,{scale:1.6,backgroundColor:'#ffffff',logging:false});
+      if(i)pdf.addPage();pdf.addImage(cv.toDataURL('image/jpeg',0.9),'JPEG',0,0,210,297);
+    }
+    stage.innerHTML='';bibBlob=pdf.output('blob');
+    msg.textContent=`✓ ${l.length}명 · ${pages}장 준비됐어요.`;$('saveBib').hidden=false;$('saveBib').textContent=`PDF 저장 (${pages}장)`;$('saveBib').focus();
+  }catch{msg.textContent='PDF를 만들지 못했어요. 다시 눌러 주세요.'}
+  btn.disabled=false;
+});
+$('saveBib').addEventListener('click',async()=>{if(bibBlob)await saveFile('배번표.pdf',bibBlob,$('bibMsg'))});
+
+/* ---------- 상장 ---------- */
+let certDirty=false;
+['cTitle','cDate','cOrg'].forEach(i=>$(i).addEventListener('input',()=>{certDirty=true;renderCertPreview()}));
+$('certForm').addEventListener('submit',async e=>{e.preventDefault();if(!S.db)return;
+  try{await S.db.doc('cert/settings').set({title:$('cTitle').value.trim(),date:$('cDate').value.trim(),org:$('cOrg').value.trim()});certDirty=false;$('certSaved').textContent='✓ 저장됨'}catch{$('certSaved').textContent='저장하지 못했어요.'}});
+const certCfg=()=>({title:$('cTitle').value.trim()||S.cert.title||'',date:$('cDate').value.trim()||S.cert.date||'',org:$('cOrg').value.trim()||S.cert.org||''});
+function awards(){
+  const out=[],best={};
+  for(const r of S.recs){if(!EV[r.event]?.unit||EV[r.event].team)continue;const k=r.bib+'|'+r.event,sc=x=>(r.event==='long'?({g:3,s:2,b:1}[x.medal]||0)*1e7:0)+Number(x.value);if(!best[k]||sc(r)>sc(best[k]))best[k]=r}
+  for(const r of Object.values(best)){const md=medalOf(r.event,r.divId,r.value,r.medal);if(!md||md==='n')continue;const p=S.people[r.bib];
+    out.push({event:r.event,divId:r.divId,div:dvName(r.divId)||r.divName||'',rank:{g:1,s:2,b:3}[md],award:{g:'금상',s:'은상',b:'동상'}[md],name:p?.name||'',bib:r.bib,aff:affOf(p),school:p?.school||'',club:p?.team||'',record:recTxt(r),team:false})}
+  for(const ev of ['rps']){const B=bracket(ev);if(!B?.champ)continue;
+    const t=(n,rank,award)=>out.push({event:ev,divId:'',div:'',rank,award,name:n,bib:'',aff:'',record:'',team:true});
+    t(B.champ,1,'우승');if(B.second)t(B.second,2,'준우승');(B.third||[]).forEach(n=>t(n,3,'3위'))}
+  const eo={double:0,long:1,marathon:2,rps:3},dvo=id=>{const i=sorted(S.divs).findIndex(x=>x.id===id);return i<0?99:i};
+  return out.sort((a,b)=>eo[a.event]-eo[b.event]||dvo(a.divId)-dvo(b.divId)||a.rank-b.rank||String(a.bib).localeCompare(String(b.bib)));
+}
+function certList(){const e=$('cEv').value,sc=$('cSc').value,tm=$('cTm').value;return awards().filter(a=>(!e||a.event===e)&&(!sc||a.school===sc)&&(!tm||a.club===tm))}
+function fillVals(sel,vals,all){const v=sel.value,u=[...new Set(vals.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko'));sel.innerHTML=`<option value="">${all}</option>`+u.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');sel.value=u.includes(v)?v:''}
+const spaced=s=>String(s).length<=4?String(s).split('').join(' '):String(s);
+function certHTML(a,i,cfg){
+  const yr=(cfg.date.match(/20\d\d/)||[new Date().getFullYear()])[0];
+  const who=a.team?'위 팀은':'위 사람은';
+  const part=a.div?`${EV[a.event].name} ${a.div}`:EV[a.event].name;
+  const rows=[[a.team?'팀 명':'성 명',a.name||'　'],!a.team&&a.aff?['소 속',a.aff]:null,['부 문',part],a.record?['기 록',a.record]:null].filter(Boolean);
+  return `<div class="cert"><div class="cb"><div class="ci">
+    <div class="cno">제 ${esc(yr)}-${String(i+1).padStart(3,'0')} 호</div>
+    <div class="ctt">상장</div><div class="caw">${esc(spaced(a.award))}</div>
+    <table>${rows.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>
+    <p class="cbody">${who} ${cfg.title?esc(cfg.title)+'에서 ':''}${esc(EV[a.event].name)} 부문에 참가하여 우수한 성적을 거두었으므로 이 상장을 수여합니다.</p>
+    <div class="cdate">${esc(cfg.date||'')}</div><div class="corg">${esc(cfg.org||'')}</div>
+  </div></div></div>`;
+}
+function renderCertPreview(){
+  const box=$('certPrev'),l=certList();
+  if(!l.length){box.innerHTML='<p class="hint" style="padding:16px">조건에 맞는 입상자가 없어요.</p>';box.style.height='';return}
+  box.innerHTML=certHTML(l[0],0,certCfg());const w=box.clientWidth||400,sc=w/794;box.firstElementChild.style.transform=`scale(${sc})`;box.style.height=1123*sc+'px';
+}
+function renderCerts(){
+  fillVals($('cSc'),S.peopleList.map(p=>p.school),'전체 학교');fillVals($('cTm'),S.peopleList.map(p=>p.team),'전체 소속');
+  if(!certDirty){for(const [i,k] of [['cTitle','title'],['cDate','date'],['cOrg','org']])if(document.activeElement!==$(i))$(i).value=S.cert[k]||''}
+  const l=certList();
+  $('mkPdf').textContent=`PDF 만들기 (${l.length}장)`;$('mkPdf').disabled=!l.length;
+  $('cTable').innerHTML=`<thead><tr><th>상</th><th>이름</th><th>학교 · 소속</th><th>부문</th><th>기록</th></tr></thead><tbody>${l.length?l.map(a=>`<tr><td><span class="md ${a.rank===1?'g':a.rank===2?'s':'b'}">${esc(a.award)}</span></td><td><b>${esc(a.name||(a.bib?a.bib+'번':''))}</b>${a.bib?` <span class="mini">${esc(a.bib)}</span>`:''}</td><td>${esc(a.aff)}</td><td>${esc(EV[a.event].name)}${a.div?' · '+esc(a.div):''}</td><td>${esc(a.record)}</td></tr>`).join(''):'<tr><td colspan="5" class="hint">아직 입상자가 없어요. 메달 기준과 기록, 토너먼트 결과가 있어야 해요.</td></tr>'}</tbody>`;
+  if(S.view==='certs')renderCertPreview();
+}
+['cEv','cSc','cTm'].forEach(i=>$(i).addEventListener('change',()=>{pdfBlob=null;$('savePdf').hidden=true;renderCerts()}));
+addEventListener('resize',()=>{if(S.view==='certs')renderCertPreview()});
+let pdfBlob=null;
+$('mkPdf').addEventListener('click',async()=>{
+  const l=certList(),msg=$('pdfMsg'),btn=$('mkPdf');if(!l.length)return;
+  btn.disabled=true;$('savePdf').hidden=true;pdfBlob=null;msg.textContent='도구 불러오는 중…';
+  try{await Promise.all([loadLib('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),loadLib('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')])}
+  catch{msg.textContent='PDF 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.';btn.disabled=false;return}
+  try{await document.fonts.load('800 40px "Nanum Myeongjo"');await document.fonts.load('700 24px "Nanum Myeongjo"');await document.fonts.ready}catch{}
+  const cfg=certCfg(),pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait'}),stage=$('certStage');
+  try{
+    for(let i=0;i<l.length;i++){
+      msg.textContent=`만드는 중… ${i+1}/${l.length}`;
+      stage.innerHTML=certHTML(l[i],i,cfg);
+      const cv=await html2canvas(stage.firstElementChild,{scale:1.6,backgroundColor:'#ffffff',logging:false});
+      if(i)pdf.addPage();pdf.addImage(cv.toDataURL('image/jpeg',0.9),'JPEG',0,0,210,297);
+    }
+    stage.innerHTML='';pdfBlob=pdf.output('blob');
+    msg.textContent=`✓ ${l.length}장 준비됐어요.`;$('savePdf').hidden=false;$('savePdf').textContent=`PDF 저장 (${l.length}장)`;$('savePdf').focus();
+  }catch{msg.textContent='PDF를 만들지 못했어요. 다시 눌러 주세요.'}
+  btn.disabled=false;
+});
+$('savePdf').addEventListener('click',async()=>{if(!pdfBlob)return;const d=certCfg().date.replace(/[^\d]/g,'').slice(0,8);await saveFile(`상장${d?'_'+d:''}.pdf`,pdfBlob,$('pdfMsg'))});
+
+/* ---------- 관리자 이름 ---------- */
+function renderAdmins(){
+  const l=S.adminNames;
+  $('adminList').innerHTML=l.length?l.map(n=>`<div class="row"><div style="display:flex;align-items:center;min-height:50px;font-weight:700;padding:0 4px">${esc(n)}</div><button class="del" type="button" data-n="${esc(n)}">삭제</button></div>`).join(''):'<p class="hint" style="margin:0">아직 등록된 관리자가 없어요. 지금은 사용자님 계정에서만 관리자 메뉴가 보여요.</p>';
+}
+const saveAdmins=async names=>{try{await S.db.doc('config/admin').set({names});return true}catch{$('adminMsg').innerHTML='<div class="msg no">저장하지 못했어요.</div>';return false}};
+$('adminForm').addEventListener('submit',async e=>{e.preventDefault();const n=$('adminNameIn').value.trim();if(!n||!S.db)return;
+  if(S.adminNames.includes(n)){$('adminMsg').innerHTML='<div class="msg no">이미 등록된 이름이에요.</div>';return}
+  if(await saveAdmins([...S.adminNames,n])){$('adminNameIn').value='';$('adminMsg').innerHTML=`<div class="msg ok">✓ ${esc(n)} 님을 관리자로 등록했어요.</div>`}});
+$('adminList').addEventListener('click',async e=>{const b=e.target.closest('.del');if(!b||!S.db)return;
+  if(!b.dataset.armed){b.dataset.armed=1;b.textContent='정말 삭제?';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='삭제'}},3000);return}
+  if(await saveAdmins(S.adminNames.filter(x=>x!==b.dataset.n)))$('adminMsg').innerHTML='';});
+
+/* ---------- 시작 ---------- */
+let dbStarted=false;
+function startDb(){
+  if(dbStarted||!window.FB)return;dbStarted=true;
+  const db=FB.db;S.db=db;
+  const timer=setTimeout(()=>banner('데이터에 아직 연결되지 않았어요. 인터넷 연결을 확인해 주세요.'),10000);
+  const ok=s=>{if(!s.metadata.fromCache){clearTimeout(timer);if($('banner').textContent.startsWith('데이터'))banner('')}};
+  const fail=e=>{clearTimeout(timer);banner(e?.code==='invalid_argument'?'접근 권한이 없어요. 로그아웃 후 PIN을 다시 입력해 주세요.':'데이터를 불러오지 못했어요. 페이지를 다시 열어 주세요.')};
+  const list=s=>s.docs.map(d=>({id:d.id,...d.data()}));
+  db.doc('state/live').onSnapshot(s=>{S.live=s.exists?String(s.data().event||''):'';S.liveLoaded=true;route()},()=>{S.liveLoaded=true;route()});
+  db.collection('people').onSnapshot(s=>{S.peopleList=list(s).sort((a,b)=>String(a.bib).localeCompare(String(b.bib)));S.people={};S.peopleList.forEach(p=>S.people[p.bib]=p);render()},fail);
+  db.doc('cert/settings').onSnapshot(s=>{S.cert=s.exists?s.data():{};render()},()=>{});
+  db.collection('divisions').onSnapshot(s=>{S.divs=list(s);if(!s.metadata.fromCache)S.divsLoaded=true;ok(s);render()},fail);
+  db.collection('medals').onSnapshot(s=>{S.medals={};s.docs.forEach(d=>S.medals[d.id]=d.data());render()},fail);
+  db.collection('brackets').onSnapshot(s=>{S.br={};s.docs.forEach(d=>S.br[d.id]=d.data());render()},fail);
+  db.collection('matches').onSnapshot(s=>{S.matches={};s.docs.forEach(d=>S.matches[d.id]=d.data());render()},fail);
+  db.collection('records').orderBy('at','desc').onSnapshot(s=>{S.recs=list(s);if(!s.metadata.fromCache)S.recsLoaded=true;ok(s);render()},fail);
+}
+route();
+(async()=>{
+  if(!window.FB)await new Promise(r=>addEventListener('fbready',r,{once:true}));
+  try{const m=await FB.restore();if(m){S.name=m.name;S.role=m.role;S.me={id:FB.uid(),email:''};startDb()}}catch{}
+  route();
+})();
+/* 새 버전 확인 */
+const APP_VERSION='1797905456';
+setInterval(async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const v=(await r.json()).v;if(v&&v!==APP_VERSION&&!$('newVer')){document.body.insertAdjacentHTML('beforeend','<button id="newVer" style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;background:#2f5bff;color:#fff;padding:0 22px;min-height:50px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.2)">새 버전이 있어요 · 눌러서 새로고침</button>');$('newVer').onclick=()=>location.reload()}}catch{}},60000);
+}
+</script>
+</body>
+</html>

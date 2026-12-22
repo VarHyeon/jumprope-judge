@@ -1,0 +1,186 @@
+{
+ "divisions": [
+  {
+   "id": "1gfs1u0e8jiva16xximr",
+   "name": "1학년부",
+   "grades": [
+    1
+   ],
+   "order": 1797898870311
+  },
+  {
+   "id": "1ny015kwnu9hmoljsu4e",
+   "name": "6학년부",
+   "grades": [
+    6
+   ],
+   "order": 1797900343474
+  },
+  {
+   "id": "3ac20ntlvpmwzfg4410x",
+   "name": "7중등부",
+   "grades": [
+    7
+   ],
+   "order": 1797900351067
+  },
+  {
+   "id": "3g387w9b15641xdl28zl",
+   "name": "0유치부",
+   "grades": [
+    0
+   ],
+   "order": 1797898860651
+  },
+  {
+   "id": "95l5gbda3oybgmd4niz2",
+   "name": "2학년부",
+   "grades": [
+    2
+   ],
+   "order": 1797898884205
+  },
+  {
+   "id": "d0sctwxv3bn3cpfldg5u",
+   "name": "9성인부",
+   "grades": [
+    9
+   ],
+   "order": 1797900363339
+  },
+  {
+   "id": "m50qsoykmep8tlh2wea1",
+   "name": "4학년부",
+   "grades": [
+    4
+   ],
+   "order": 1797900330690
+  },
+  {
+   "id": "pvyeeef1ytv2z5fm0rhi",
+   "name": "5학년부",
+   "grades": [
+    5
+   ],
+   "order": 1797900336031
+  },
+  {
+   "id": "wz8jh6ugelbag91ncjxp",
+   "name": "8고등부",
+   "grades": [
+    8
+   ],
+   "order": 1797900357848
+  },
+  {
+   "id": "x96n5hc3esr1xhwvsxxd",
+   "name": "3학년부",
+   "grades": [
+    3
+   ],
+   "order": 1797898889297
+  }
+ ],
+ "medals": [
+  {
+   "id": "double__1gfs1u0e8jiva16xximr",
+   "data": {
+    "event": "double",
+    "divId": "1gfs1u0e8jiva16xximr",
+    "gold": 21,
+    "silver": 11,
+    "bronze": 0
+   }
+  },
+  {
+   "id": "double__1ny015kwnu9hmoljsu4e",
+   "data": {
+    "event": "double",
+    "divId": "1ny015kwnu9hmoljsu4e",
+    "gold": 51,
+    "silver": 31,
+    "bronze": 0
+   }
+  },
+  {
+   "id": "double__3ac20ntlvpmwzfg4410x",
+   "data": {
+    "event": "double",
+    "divId": "3ac20ntlvpmwzfg4410x",
+    "gold": 51,
+    "silver": 31,
+    "bronze": 0
+   }
+  },
+  {
+   "id": "double__3g387w9b15641xdl28zl",
+   "data": {
+    "event": "double",
+    "divId": "3g387w9b15641xdl28zl",
+    "gold": 21,
+    "silver": 11,
+    "bronze": 0
+   }
+  },
+  {
+   "id": "double__95l5gbda3oybgmd4niz2",
+   "data": {
+    "event": "double",
+    "divId": "95l5gbda3oybgmd4niz2",
+    "gold": 21,
+    "silver": 11,
+    "bronze": 0
+   }
+  },
+  {
+   "id": "double__d0sctwxv3bn3cpfldg5u",
+   "data": {
+    "event": "double",
+    "divId": "d0sctwxv3bn3cpfldg5u",
+    "gold": 51,
+    "silver": 31,
+    "bronze": 0
+   }
+  },
+  {
+   "id": "double__m50qsoykmep8tlh2wea1",
+   "data": {
+    "event": "double",
+    "divId": "m50qsoykmep8tlh2wea1",
+    "gold": 41,
+    "silver": 21,
+    "bronze": 0
+   }
+  },
+  {
+   "id": "double__pvyeeef1ytv2z5fm0rhi",
+   "data": {
+    "event": "double",
+    "divId": "pvyeeef1ytv2z5fm0rhi",
+    "gold": 51,
+    "silver": 31,
+    "bronze": 0
+   }
+  },
+  {
+   "id": "double__wz8jh6ugelbag91ncjxp",
+   "data": {
+    "event": "double",
+    "divId": "wz8jh6ugelbag91ncjxp",
+    "gold": 51,
+    "silver": 31,
+    "bronze": 0
+   }
+  },
+  {
+   "id": "double__x96n5hc3esr1xhwvsxxd",
+   "data": {
+    "event": "double",
+    "divId": "x96n5hc3esr1xhwvsxxd",
+    "gold": 41,
+    "silver": 21,
+    "bronze": 0
+   }
+  }
+ ]
+}
