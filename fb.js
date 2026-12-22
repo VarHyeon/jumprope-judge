@@ -17,7 +17,7 @@ const auth = getAuth(app);
 const fs = getFirestore(app);
 
 // 화면 코드가 쓰는 형태로 맞춰 주는 얇은 래퍼
-const mapErr = e => ({ code: e?.code === 'permission-denied' ? 'invalid_argument' : e?.code === 'resource-exhausted' ? 'quota_exceeded' : 'unavailable', message: e?.message || '' });
+const mapErr = e => ({ raw: e?.code || '', code: e?.code === 'permission-denied' ? 'invalid_argument' : e?.code === 'resource-exhausted' ? 'quota_exceeded' : 'unavailable', message: e?.message || '' });
 const wrap = p => p.catch(e => { throw mapErr(e); });
 const wDoc = s => ({ id: s.id, exists: s.exists(), data: () => s.data(), metadata: s.metadata });
 const wQ = s => ({ docs: s.docs.map(wDoc), size: s.size, empty: s.empty, metadata: s.metadata });
@@ -68,7 +68,7 @@ window.FB = {
   // 참가 신청 (로그인 없이)
   async apply(d) {
     await ready;
-    if (!auth.currentUser) await signInAnonymously(auth);
+    if (!auth.currentUser) { try { await signInAnonymously(auth); } catch (e) { throw { code: 'auth', message: e?.code || String(e) }; } }
     uid = auth.currentUser.uid;
     await wrap(addDoc(collection(fs, 'applications'), { ...d, status: 'new', at: Date.now() }));
   },
