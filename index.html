@@ -84,33 +84,68 @@ main{padding-block:26px 70px}
   .gseg button[aria-pressed=true]{background:var(--acc);color:#fff}
   </style>
   <style>
-  .poster{position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(160deg,#2f5bff 0%,#1d3fd8 55%,#142c9e 100%);color:#fff;padding:34px 26px 30px;margin-top:4px}
-  .poster .rope{position:absolute;right:-24px;top:-6px;width:210px;opacity:.28}
-  .poster .kick{display:inline-block;background:#ff6b4a;color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:5px 12px;letter-spacing:.02em}
-  .poster h2{font-size:clamp(28px,7.4vw,42px);line-height:1.15;margin:18px 0 26px;max-width:15em;word-break:keep-all;position:relative}
-  .poster dl{display:grid;grid-template-columns:auto 1fr;gap:12px 16px;margin:0 0 28px;font-size:17px;position:relative}
-  .poster dt{font-weight:800;opacity:.75;font-size:14px;padding-top:2px}
-  .poster dd{margin:0;font-weight:700;word-break:keep-all}
-  .poster dd.tbd{opacity:.6;font-weight:500}
-  .poster .primary{background:#fff;color:#1d3fd8;font-size:20px;min-height:62px;position:relative}
-  .poster .primary:disabled{opacity:.7}
-  .poster .state{margin:12px 0 0;font-size:14px;opacity:.85;text-align:center;position:relative}
+  .lp{margin:-26px calc(50% - 50vw) 0;background:#081129;color:#fff;position:relative;overflow:hidden;min-height:100svh}
+  .lp::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 45% at 85% 8%,rgba(255,210,63,.20),transparent 70%),radial-gradient(60% 50% at 0% 40%,rgba(47,91,255,.38),transparent 70%),linear-gradient(180deg,#0b1a44 0%,#081129 60%,#060d20 100%)}
+  .lp>*{position:relative}
+  .lp .in{max-width:760px;margin:0 auto;padding:56px 24px 40px}
+  .lp .slogan{color:#ffd23f;font-weight:700;font-size:15px;margin:0 0 14px}
+  .lp h2{margin:0;font-weight:900;letter-spacing:-.035em;line-height:1.02;word-break:keep-all}
+  .lp .yr{display:block;font-size:clamp(26px,6.4vw,40px);color:#ffd23f;font-weight:800;margin-bottom:6px}
+  .lp .tt{display:block;font-size:clamp(40px,11.5vw,76px)}
+  .lp .subt{margin:16px 0 0;font-size:clamp(16px,4vw,20px);color:rgba(255,255,255,.78);font-weight:600}
+  .lp .art{display:block;width:100%;height:auto;margin:26px 0 10px}
+  .lp .when{font-size:clamp(28px,8vw,46px);font-weight:900;letter-spacing:-.02em;line-height:1.1}
+  .lp .where{margin-top:8px;font-size:clamp(16px,4.2vw,20px);font-weight:600;color:rgba(255,255,255,.85)}
+  .lp .tbd{color:rgba(255,255,255,.45)}
+  .lp .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:28px 0}
+  .lp .cell{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px 16px}
+  .lp .cell b{display:block;font-size:13px;color:#ffd23f;margin-bottom:4px}
+  .lp .cell span{font-size:15px;font-weight:600;word-break:keep-all}
+  .lp .cta{width:100%;min-height:64px;border-radius:16px;background:#ffd23f;color:#0b1a44;font-size:20px;font-weight:900}
+  .lp .cta:disabled{background:rgba(255,255,255,.18);color:rgba(255,255,255,.6)}
+  .lp .state{text-align:center;margin:12px 0 0;font-size:14px;color:rgba(255,255,255,.6)}
+  .lp .foot{border-top:1px solid rgba(255,255,255,.12);margin-top:36px;padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:rgba(255,255,255,.7)}
+  .lp .foot b{color:#fff;margin-right:6px}
+  .lp .enter2{display:block;margin:26px auto 0;background:transparent;color:rgba(255,255,255,.55);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+  body.landing header{display:none}
   </style>
   <section id="v-landing" hidden>
-    <div class="poster">
-      <svg class="rope" viewBox="0 0 200 200" aria-hidden="true"><path d="M40 150C10 20 190 20 160 150" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="7" stroke-linecap="round"/><rect x="28" y="140" width="22" height="44" rx="11" fill="#ff6b4a"/><rect x="150" y="140" width="22" height="44" rx="11" fill="#ff6b4a"/><circle cx="100" cy="92" r="12" fill="#fff"/><path d="M100 106v34M100 114l-18 14M100 114l18 14M100 140l-12 22M100 140l12 22" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/></svg>
-      <span class="kick">참가자 모집</span>
-      <h2 id="landTitle">제15회 2027 남구청장배 생활체육 줄넘기대회</h2>
-      <dl>
-        <dt>일시</dt><dd id="landDate" class="tbd">추후 안내</dd>
-        <dt>장소</dt><dd id="landPlace" class="tbd">추후 안내</dd>
-        <dt>주최</dt><dd id="landOrg" class="tbd">추후 안내</dd>
-        <dt>종목</dt><dd>오래뛰기 · 이중뛰기 · 8자 마라톤 · 긴줄손가위바위보</dd>
-      </dl>
-      <button class="primary" type="button" id="goApply">참가 신청하기</button>
-      <p class="state" id="landSub">참가 신청을 받고 있어요.</p>
+   <div class="lp"><div class="in">
+    <p class="slogan" data-k="slogan" data-def="줄넘기로 하나 되는 즐거운 생활체육">줄넘기로 하나 되는 즐거운 생활체육</p>
+    <h2 id="landTitle"><span class="yr">2027 남구청장배</span><span class="tt">생활체육<br>줄넘기대회</span></h2>
+    <p class="subt" data-k="subtitle" data-def="" hidden></p>
+    <svg class="art" viewBox="0 0 700 280" aria-hidden="true">
+      <defs><linearGradient id="rg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ffb800"/></linearGradient>
+      <radialGradient id="glow" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#5b7bff" stop-opacity=".45"/><stop offset="1" stop-color="#5b7bff" stop-opacity="0"/></radialGradient></defs>
+      <ellipse cx="350" cy="150" rx="260" ry="130" fill="url(#glow)"/>
+      <path d="M262 196 C 200 -60, 500 -60, 438 196" fill="none" stroke="#8aa2ff" stroke-width="2" opacity=".25"/>
+      <path d="M262 196 C 215 -30, 485 -30, 438 196" fill="none" stroke="#8aa2ff" stroke-width="2.5" opacity=".45"/>
+      <path d="M262 196 C 228 0, 472 0, 438 196" fill="none" stroke="url(#rg)" stroke-width="5" stroke-linecap="round"/>
+      <g stroke="#fff" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M350 104 L350 168" stroke-width="20"/>
+        <path d="M350 116 L312 150 L272 192" stroke-width="11"/>
+        <path d="M350 116 L388 150 L428 192" stroke-width="11"/>
+        <path d="M350 168 L326 200 L342 232" stroke-width="13"/>
+        <path d="M350 168 L374 200 L358 232" stroke-width="13"/>
+      </g>
+      <circle cx="350" cy="80" r="19" fill="#fff"/>
+      <rect x="258" y="184" width="14" height="30" rx="7" transform="rotate(-38 265 199)" fill="#ff6b4a"/>
+      <rect x="428" y="184" width="14" height="30" rx="7" transform="rotate(38 435 199)" fill="#ff6b4a"/>
+      <ellipse cx="350" cy="268" rx="64" ry="6" fill="#000" opacity=".4"/>
+      <g fill="#ffd23f" opacity=".85"><circle cx="150" cy="60" r="2.5"/><circle cx="560" cy="40" r="3"/><circle cx="600" cy="120" r="2"/><circle cx="110" cy="150" r="2"/><circle cx="520" cy="200" r="2.5"/></g>
+    </svg>
+    <div class="when" data-k="date" data-def="일시 추후 안내">일시 추후 안내</div>
+    <div class="where" data-k="place" data-def="장소 추후 안내">장소 추후 안내</div>
+    <div class="grid">
+      <div class="cell"><b>접수 기간</b><span data-k="period" data-def="추후 안내">추후 안내</span></div>
+      <div class="cell"><b>종목</b><span>오래뛰기 · 이중뛰기 · 8자 마라톤 · 긴줄손가위바위보</span></div>
+      <div class="cell"><b>문의</b><span data-k="contact" data-def="추후 안내">추후 안내</span></div>
     </div>
-    <button type="button" class="enter" id="goLogin">심판 · 관리자 입장</button>
+    <button class="cta" type="button" id="goApply">참가 신청하기</button>
+    <p class="state" id="landSub">참가 신청을 받고 있어요.</p>
+    <div class="foot" id="landFoot"></div>
+    <button type="button" class="enter2" id="goLogin">심판 · 관리자 입장</button>
+   </div></div>
   </section>
 
   <!-- 참가 신청 -->
@@ -174,6 +209,7 @@ main{padding-block:26px 70px}
     <div id="adminMenu" hidden>
       <div class="sect">관리자</div>
       <nav class="menu">
+        <a href="#info"><i style="background:#0b1a44">정보</i><div><b>대회 정보 · 포스터</b><span>첫 화면에 보이는 대회 안내</span></div></a>
         <a href="#divisions"><i style="background:#6b7080">부</i><div><b>참여부 관리</b><span>참여부 추가 · 수정 · 삭제</span></div></a>
         <a href="#medals"><i style="background:var(--gold)">메달</i><div><b>메달 기준</b><span>이중뛰기 참여부별 금 · 은 · 동 조건</span></div></a>
         <a href="#teams"><i style="background:#8b5cf6">팀</i><div><b>토너먼트 팀 입력</b><span>긴줄손가위바위보 참가 팀 선택 · 대진표 만들기</span></div></a>
@@ -391,6 +427,16 @@ main{padding-block:26px 70px}
     <div id="bibPrev" class="bprev"></div>
   </section>
 
+  <!-- 대회 정보 -->
+  <section id="v-info" hidden>
+    <div class="pageh"><a href="#" aria-label="뒤로">‹</a><h2>대회 정보 · 포스터</h2></div>
+    <form class="card" id="infoForm">
+      <p class="hint" style="margin:0 0 14px">첫 화면 포스터에 보이는 내용이에요. 비워 둔 칸은 "추후 안내"로 보이거나 숨겨져요. 대회명은 상장에도 쓰여요.</p>
+      <div class="field" style="margin-bottom:12px"><label class="l" for="i_title">대회명</label><input id="i_title" data-ik="title" maxlength="80" placeholder="제15회 2027 남구청장배 생활체육 줄넘기대회"></div><div class="field" style="margin-bottom:12px"><label class="l" for="i_slogan">윗줄 문구</label><input id="i_slogan" data-ik="slogan" maxlength="80" placeholder="줄넘기로 하나 되는 즐거운 생활체육"></div><div class="field" style="margin-bottom:12px"><label class="l" for="i_subtitle">부제</label><input id="i_subtitle" data-ik="subtitle" maxlength="80" placeholder="예: 및 시민체전 남구대표선수 선발전"></div><div class="field" style="margin-bottom:12px"><label class="l" for="i_date">일시</label><input id="i_date" data-ik="date" maxlength="80" placeholder="예: 2027년 5월 15일(토) 09:00~"></div><div class="field" style="margin-bottom:12px"><label class="l" for="i_place">장소</label><input id="i_place" data-ik="place" maxlength="80" placeholder="예: 울산광역시 남구 국민체육센터"></div><div class="field" style="margin-bottom:12px"><label class="l" for="i_period">접수 기간</label><input id="i_period" data-ik="period" maxlength="80" placeholder="예: 4월 1일(목) ~ 4월 20일(화)"></div><div class="field" style="margin-bottom:12px"><label class="l" for="i_contact">문의</label><input id="i_contact" data-ik="contact" maxlength="80" placeholder="예: 남구줄넘기협회 010-0000-0000"></div><div class="field" style="margin-bottom:12px"><label class="l" for="i_host">주최</label><input id="i_host" data-ik="host" maxlength="80" placeholder="예: 울산광역시 남구 체육회"></div><div class="field" style="margin-bottom:12px"><label class="l" for="i_organizer">주관</label><input id="i_organizer" data-ik="organizer" maxlength="80" placeholder="예: 남구줄넘기협회"></div><div class="field" style="margin-bottom:12px"><label class="l" for="i_sponsor">후원</label><input id="i_sponsor" data-ik="sponsor" maxlength="80" placeholder="예: 울산광역시 남구"></div>
+      <button class="primary" type="submit">저장</button> <div id="infoMsg" class="hint" style="margin-top:8px"></div>
+    </form>
+  </section>
+
   <!-- 상장 -->
   <style>
   .two2{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
@@ -476,7 +522,7 @@ main{padding-block:26px 70px}
 </main>
 <div id="certStage" aria-hidden="true" style="position:absolute;left:-12000px;top:0"></div>
 
-<script type="module" src="fb.js?v=1797921269"></script>
+<script type="module" src="fb.js?v=1797921533"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -486,8 +532,8 @@ const recTxt=r=>r.value==null||r.value===''?'':`${r.value}${EV[r.event]?.unit||'
 const EV={double:{name:'이중뛰기',unit:'개',label:'개수'},long:{name:'오래뛰기',unit:'초',label:'시간'},marathon:{name:'8자 마라톤',unit:'개',label:'개수',team:true},eight:{name:'8자줄넘기'},rps:{name:'긴줄손가위바위보'}};
 const MD={g:'금',s:'은',b:'동',n:'없음'};
 const S={name:'',role:'',owner:false,adminNames:[],me:null,db:null,divs:[],medals:{},recs:[],br:{},matches:{},selEv:ls.get('selEv2')||'double',selDv:ls.get('selDv')||'',recsLoaded:false,view:''};
-const views=['landing','apply','login','home','input','tour','divisions','medals','teams','results','admin','people','certs','bibs'];
-const adminViews=['divisions','medals','teams','results','people','certs','bibs'];
+const views=['landing','apply','login','info','home','input','tour','divisions','medals','teams','results','admin','people','certs','bibs'];
+const adminViews=['info','divisions','medals','teams','results','people','certs','bibs'];
 const isAdmin=()=>S.role==='admin';
 const fmtTime=t=>{const d=new Date(t);return isNaN(d)?'':`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 const banner=msg=>{const b=$('banner');b.hidden=!msg;b.textContent=msg||''};
@@ -509,7 +555,7 @@ function route(){
   if(!views.includes(v))v='home';
   if(adminViews.includes(v)&&!isAdmin())v='home';
   if(v==='admin'&&!S.owner)v='home';
-  S.view=v;S.tour=tour;
+  S.view=v;S.tour=tour;document.body.classList.toggle('landing',v==='landing');
   views.forEach(x=>$('v-'+x).hidden=x!==v);
   $('who').hidden=!S.name;$('whoName').textContent=S.name;$('whoRole').hidden=!isAdmin();
   $('adminMenu').hidden=!isAdmin();renderLive();$('hello').textContent=S.name?`${S.name} 심판님, 무엇을 할까요?`:'';
@@ -529,7 +575,7 @@ $('nameIn').value=ls.get('judgeName')||'';
 function render(){
   renderInput();
   if(S.view==='tour')renderTour();
-  if(isAdmin()){renderDivs();renderMedals();renderTeams();renderResults();renderPeople();renderApps();renderCerts();renderBibs()}
+  if(isAdmin()){renderDivs();renderMedals();renderTeams();renderResults();renderPeople();renderApps();renderCerts();renderBibs();renderInfo()}
   showWho();
   if(S.owner)renderAdmins();
 }
@@ -757,13 +803,16 @@ $('copyCsv').addEventListener('click',async()=>{
 
 /* ---------- 첫 화면 · 참가 신청 ---------- */
 S.apps=[];S.applyOpen=true;let pubLoaded=false;
+function paintPoster(c){
+  document.querySelectorAll('#v-landing [data-k]').forEach(el=>{const v=String(c[el.dataset.k]||'').trim();el.textContent=v||el.dataset.def;el.classList.toggle('tbd',!v&&!!el.dataset.def&&el.dataset.k!=='slogan');if(el.dataset.k==='subtitle')el.hidden=!v});
+  const t=String(c.title||'').trim();
+  if(t){const m=t.match(/^(.*?(?:청장배|배|컵))\s+(.+)$/);$('landTitle').innerHTML=m?`<span class="yr">${esc(m[1])}</span><span class="tt">${esc(m[2])}</span>`:`<span class="tt">${esc(t)}</span>`}
+  $('landFoot').innerHTML=[['주최',c.host],['주관',c.organizer],['후원',c.sponsor]].filter(x=>String(x[1]||'').trim()).map(([k,v])=>`<span><b>${k}</b>${esc(v)}</span>`).join('');
+  $('landSub').textContent=S.applyOpen?'참가 신청을 받고 있어요.':'참가 신청이 마감됐어요.';
+  $('goApply').disabled=!S.applyOpen;$('apBtn').disabled=!S.applyOpen;$('goApply').textContent=S.applyOpen?'참가 신청하기':'신청 마감';
+}
 async function loadPublic(){if(pubLoaded||!window.FB)return;pubLoaded=true;
-  try{const info=await FB.publicInfo();S.applyOpen=info.open;const c=info.cert||{};
-    if(c.title)$('landTitle').textContent=c.title;
-    for(const [id,k] of [['landDate','date'],['landPlace','place'],['landOrg','org']]){const v=String(c[k]||'').trim();$(id).textContent=v||'추후 안내';$(id).classList.toggle('tbd',!v)}
-    $('landSub').textContent=S.applyOpen?'참가 신청을 받고 있어요.':'참가 신청이 마감됐어요.';
-    $('goApply').disabled=!S.applyOpen;$('apBtn').disabled=!S.applyOpen;if(!S.applyOpen)$('goApply').textContent='신청 마감';
-  }catch{pubLoaded=false}}
+  try{const info=await FB.publicInfo();S.applyOpen=info.open;paintPoster(info.cert||{})}catch{pubLoaded=false}}
 $('goApply').addEventListener('click',()=>{location.hash='apply'});
 $('goLogin').addEventListener('click',()=>{location.hash='login'});
 let apG='';
@@ -952,11 +1001,18 @@ $('mkBib').addEventListener('click',async()=>{
 });
 $('saveBib').addEventListener('click',async()=>{if(bibBlob)await saveFile('배번표.pdf',bibBlob,$('bibMsg'))});
 
+/* ---------- 대회 정보 ---------- */
+let infoDirty=false;
+document.querySelectorAll('[data-ik]').forEach(i=>i.addEventListener('input',()=>infoDirty=true));
+function renderInfo(){if(infoDirty)return;document.querySelectorAll('[data-ik]').forEach(i=>{if(document.activeElement!==i)i.value=S.cert[i.dataset.ik]||''})}
+$('infoForm').addEventListener('submit',async e=>{e.preventDefault();if(!S.db)return;const d={...S.cert};document.querySelectorAll('[data-ik]').forEach(i=>d[i.dataset.ik]=i.value.trim());
+  try{await S.db.doc('cert/settings').set(d);infoDirty=false;$('infoMsg').textContent='✓ 저장됐어요. 첫 화면에 바로 반영돼요.';pubLoaded=false}catch{$('infoMsg').textContent='저장하지 못했어요.'}});
+
 /* ---------- 상장 ---------- */
 let certDirty=false;
 ['cTitle','cDate','cOrg','cPlace'].forEach(i=>$(i).addEventListener('input',()=>{certDirty=true;renderCertPreview()}));
 $('certForm').addEventListener('submit',async e=>{e.preventDefault();if(!S.db)return;
-  try{await S.db.doc('cert/settings').set({title:$('cTitle').value.trim(),date:$('cDate').value.trim(),org:$('cOrg').value.trim(),place:$('cPlace').value.trim()});certDirty=false;$('certSaved').textContent='✓ 저장됨'}catch{$('certSaved').textContent='저장하지 못했어요.'}});
+  try{await S.db.doc('cert/settings').set({...S.cert,title:$('cTitle').value.trim(),date:$('cDate').value.trim(),org:$('cOrg').value.trim(),place:$('cPlace').value.trim()});certDirty=false;$('certSaved').textContent='✓ 저장됨'}catch{$('certSaved').textContent='저장하지 못했어요.'}});
 const certCfg=()=>({title:$('cTitle').value.trim()||S.cert.title||'제15회 2027 남구청장배 생활체육 줄넘기대회',date:$('cDate').value.trim()||S.cert.date||'',org:$('cOrg').value.trim()||S.cert.org||''});
 function awards(){
   const out=[],best={};
@@ -1061,7 +1117,7 @@ route();
   route();
 })();
 /* 새 버전 확인 */
-const APP_VERSION='1797921269';
+const APP_VERSION='1797921533';
 setInterval(async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const v=(await r.json()).v;if(v&&v!==APP_VERSION&&!$('newVer')){document.body.insertAdjacentHTML('beforeend','<button id="newVer" style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;background:#2f5bff;color:#fff;padding:0 22px;min-height:50px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.2)">새 버전이 있어요 · 눌러서 새로고침</button>');$('newVer').onclick=()=>location.reload()}}catch{}},60000);
 }
 </script>
